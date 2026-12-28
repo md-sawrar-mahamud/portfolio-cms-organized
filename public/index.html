@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Md. Sarwar Mahamud — Civil Engineering &amp; Leadership Portfolio</title>
+  <meta name="description" content="Official portfolio of Md. Sarwar Mahamud — Civil Engineering student at Mymensingh Engineering College (University of Dhaka), structural design enthusiast, researcher, and youth leader."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div id="loader"><div class="loader-mark"></div></div>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo">
+        <a href="index.html">Sarwar<span>.</span><small class="logo-tag">CE · DU</small></a>
+      </div>
+      <ul class="nav-links" data-nav="li" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="travels.html">Travels</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="nav-cv-btn" data-pdf-cat="cv" href="Md_Sarwar_Mahamud_CV.pdf" aria-label="Open CV">
+          <i class="fa-regular fa-file-pdf"></i><span>CV</span>
+        </a>
+        <button aria-label="Toggle dark and light theme" class="theme-switch" id="theme-toggle">
+          <span class="knob"><i class="fa-solid fa-moon"></i></span>
+        </button>
+        <button aria-label="Open navigation menu" aria-expanded="false" class="nav-toggle" id="nav-toggle">Menu</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO ============ -->
+  <header class="hero" id="top">
+    <div class="hero-bg"></div>
+    <div class="container">
+      <div class="hero-text">
+        <div class="hero-meta-top">
+          <span class="status-pill"><span class="status-dot"></span>Open to Research &amp; Engineering Opportunities</span>
+          <span class="eyebrow">Mymensingh, Bangladesh</span>
+        </div>
+        <h1>Md. <span class="text-gradient">Sarwar Mahamud</span></h1>
+        <div class="hero-role-wrap">
+          <span class="role-prefix">&gt;</span>
+          <div class="hero-role" id="hero-role">Civil Engineering Student · MEC (DU)</div>
+        </div>
+        <p class="lede">
+          Civil Engineering undergraduate at Mymensingh Engineering College, University of Dhaka — engineering resilient structural, geotechnical, and transportation systems while leading research, climate advocacy, and youth initiatives across Bangladesh.
+        </p>
+        <div class="hero-buttons">
+          <a class="btn" data-pdf-cat="cv" href="Md_Sarwar_Mahamud_CV.pdf"><i class="fa-regular fa-file-pdf"></i> View CV</a>
+          <a class="btn btn-outline" data-pdf-dl="cv" download="Md_Sarwar_Mahamud_CV.pdf" href="Md_Sarwar_Mahamud_CV.pdf"><i class="fa-solid fa-arrow-down"></i> Download CV</a>
+          <a class="btn btn-outline" href="contact.html"><i class="fa-regular fa-paper-plane"></i> Let's Connect</a>
+        </div>
+        <div class="social-row">
+          <a aria-label="Email" href="mailto:mdsmsakib2003@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+          <a aria-label="Phone" href="tel:+8801521736354"><i class="fa-solid fa-phone"></i></a>
+          <a aria-label="WhatsApp" href="https://wa.me/8801521736354" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+          <a aria-label="LinkedIn" href="https://www.linkedin.com/in/md-sarwar-mahamud/" rel="noopener" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+          <a aria-label="Facebook" href="https://www.facebook.com/md.sarwar.mahamud03" rel="noopener" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+          <a aria-label="Instagram" href="https://www.instagram.com/md_sarwar_mahamud/" rel="noopener" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+          <a aria-label="X" href="https://x.com/sarwar_mahamud0" rel="noopener" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal">
+        <div class="floating-badge top-left">
+          <i class="fa-solid fa-trophy"></i>
+          <div>
+            <strong>Champion · Truss Formers</strong>
+            <span>ecCEentric-26 Structural Contest</span>
+          </div>
+        </div>
+        <div class="floating-badge badge-blue bottom-right">
+          <i class="fa-solid fa-award"></i>
+          <div>
+            <strong>Best Campus Ambassador</strong>
+            <span>ASCE Student Chapter DUET</span>
+          </div>
+        </div>
+        <div class="hero-card glass" data-tilt>
+          <div class="hero-frame">
+            <img alt="Md. Sarwar Mahamud portrait" data-latest="profile" src="assets/photos/profile.jpg"/>
+          </div>
+          <div class="cap">
+            <span>Mymensingh Engineering College (DU)</span>
+            <b>B.Sc. Civil Eng.</b>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ IMPACT METRICS ============ -->
+  <section id="stats" class="section-tight">
+    <div class="container">
+      <div class="stats-grid glass reveal">
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-certificate"></i></div>
+          <div class="num" data-suffix="+" data-target="17">0</div>
+          <div class="lbl">Certificates Earned</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-helmet-safety"></i></div>
+          <div class="num" data-suffix="+" data-target="9">0</div>
+          <div class="lbl">Specialized Trainings</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-bullhorn"></i></div>
+          <div class="num" data-suffix="+" data-target="14">0</div>
+          <div class="lbl">Ambassador Programs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-flask"></i></div>
+          <div class="num" data-suffix="" data-target="2">0</div>
+          <div class="lbl">Research Works</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-medal"></i></div>
+          <div class="num" data-suffix="+" data-target="6">0</div>
+          <div class="lbl">Honors &amp; Awards</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon"><i class="fa-solid fa-users-gear"></i></div>
+          <div class="num" data-suffix="+" data-target="6">0</div>
+          <div class="lbl">Leadership Roles</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ENGINEERING PROFILE BENTO ============ -->
+  <section id="home-about">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">Engineering Focus</div>
+          <h2>Designing Resilient Infrastructure</h2>
+          <p>Bridging structural mechanics, digital BIM workflows, climate adaptation, and community leadership.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="about.html">Full Biography <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="bento-grid">
+        <div class="bento-card bento-7 glass reveal">
+          <div>
+            <span class="badge badge-soft" style="margin-bottom:14px">University of Dhaka · EQF Level 6</span>
+            <h3>Core Civil Engineering Disciplines</h3>
+            <p style="margin-bottom:20px">
+              Pursuing a B.Sc. in Civil Engineering at <strong>Mymensingh Engineering College</strong> with hands-on focus across structural analysis, BIM modelling, geospatial mapping, and disaster-resilient urban systems.
+            </p>
+            <div class="pillar-grid">
+              <div class="pillar-item">
+                <i class="fa-solid fa-building-shield"></i>
+                <div>
+                  <b>Structural &amp; BIM</b>
+                  <span>ETABS, SAFE, Revit Structure &amp; load-tested truss systems</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <i class="fa-solid fa-layer-group"></i>
+                <div>
+                  <b>Geotechnical &amp; Water</b>
+                  <span>Foundation engineering, soil mechanics &amp; hydrology</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <i class="fa-solid fa-road-bridge"></i>
+                <div>
+                  <b>Transportation &amp; GIS</b>
+                  <span>AutoCAD Civil 3D corridors &amp; open-source spatial mapping</span>
+                </div>
+              </div>
+              <div class="pillar-item">
+                <i class="fa-solid fa-earth-asia"></i>
+                <div>
+                  <b>Climate Resilience</b>
+                  <span>DRR, Early Warning Systems &amp; sustainable materials research</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bento-card bento-5 glass reveal">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom:14px">DigComp 2.1 · Level 6 / 6</span>
+            <h3>Digital Competence &amp; Languages</h3>
+            <p style="margin-bottom:18px">Assessed at Advanced Level (6/6) across all five European Digital Competence dimensions.</p>
+            <div class="comp-list">
+              <div class="comp-item">
+                <div class="comp-top"><span>Information &amp; Data Literacy</span><span>6 / 6 Advanced</span></div>
+                <div class="comp-track"><div class="comp-fill" style="--w:100%"></div></div>
+              </div>
+              <div class="comp-item">
+                <div class="comp-top"><span>Digital Content &amp; CAD Creation</span><span>6 / 6 Advanced</span></div>
+                <div class="comp-track"><div class="comp-fill" style="--w:100%"></div></div>
+              </div>
+              <div class="comp-item">
+                <div class="comp-top"><span>Communication &amp; Collaboration</span><span>6 / 6 Advanced</span></div>
+                <div class="comp-track"><div class="comp-fill" style="--w:100%"></div></div>
+              </div>
+              <div class="comp-item">
+                <div class="comp-top"><span>Problem Solving &amp; Cyber Safety</span><span>6 / 6 Advanced</span></div>
+                <div class="comp-track"><div class="comp-fill" style="--w:100%"></div></div>
+              </div>
+            </div>
+          </div>
+          <div class="tag-row" style="display:flex;flex-wrap:wrap;gap:8px">
+            <span class="badge badge-soft">Bengali · Native</span>
+            <span class="badge badge-soft">English · B2 Independent</span>
+            <span class="badge badge-soft">Hindi · C1 Listening</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TECHNICAL ARSENAL PREVIEW ============ -->
+  <section id="home-skills" class="section-tight">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">Technical Arsenal</div>
+          <h2>Engineering Software &amp; Tools</h2>
+          <p>Industry-standard CAD, structural analysis, BIM, GIS, and research tools applied in coursework and competitions.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="skills.html">Explore All Skills <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="skills-grid">
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-drafting-compass"></i><span class="skill-cat">CAD</span></div>
+          <h3>AutoCAD &amp; Civil 3D</h3>
+          <p>2D/3D architectural &amp; civil drafting, alignments, and site grading.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-building"></i><span class="skill-cat">Structural</span></div>
+          <h3>ETABS &amp; SAFE</h3>
+          <p>Multi-story frame analysis, slab/foundation design, and load combinations.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-cubes"></i><span class="skill-cat">BIM</span></div>
+          <h3>Revit Structure</h3>
+          <p>Parametric 3D Building Information Modelling and structural detailing.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-pen-ruler"></i><span class="skill-cat">3D Model</span></div>
+          <h3>SketchUp</h3>
+          <p>Rapid 3D conceptual visualization and architectural massing.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-map-location-dot"></i><span class="skill-cat">Geospatial</span></div>
+          <h3>Open Source GIS</h3>
+          <p>Spatial data management, coordinate systems, and cartographic analysis.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-database"></i><span class="skill-cat">360hr BTEB</span></div>
+          <h3>SQL &amp; Databases</h3>
+          <p>Relational schema modelling, SQL querying, and data integrity.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="skill-cat">Academic</span></div>
+          <h3>Research Writing</h3>
+          <p>Literature synthesis, emerging materials review, and technical reporting.</p>
+        </div>
+        <div class="skill-card glass reveal" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-people-group"></i><span class="skill-cat">Impact</span></div>
+          <h3>Leadership &amp; Media</h3>
+          <p>Batch representation, national volunteer coordination, and digital journalism.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FEATURED ACHIEVEMENTS ============ -->
+  <section id="home-achievements" class="section-tight">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">Recognition</div>
+          <h2>Featured Honors &amp; Competitions</h2>
+          <p>National engineering contests, Olympiad qualification, and campus representation.</p>
+        </div>
+        <a class="btn btn-outline btn-sm" href="achievements.html">View All Honors <i class="fa-solid fa-arrow-right"></i></a>
+      </div>
+
+      <div class="ach-grid">
+        <div class="ach-card glass reveal" data-tilt>
+          <div class="ach-top">
+            <span class="ach-icon"><i class="fa-solid fa-trophy"></i></span>
+            <span class="ach-mark">1st Place · Structural</span>
+          </div>
+          <h3>Champion — Truss Formers Competition</h3>
+          <p>Won first place at ecCEentric-26 through optimized structural truss geometry, member efficiency, and physical load-to-weight testing.</p>
+        </div>
+        <div class="ach-card glass reveal" data-tilt>
+          <div class="ach-top">
+            <span class="ach-icon"><i class="fa-solid fa-award"></i></span>
+            <span class="ach-mark">National Recognition</span>
+          </div>
+          <h3>Best Campus Ambassador</h3>
+          <p>Honored at CEvilization Session 2, organized by the ASCE Student Chapter at DUET, for outstanding campus outreach and leadership.</p>
+        </div>
+        <div class="ach-card glass reveal" data-tilt>
+          <div class="ach-top">
+            <span class="ach-icon"><i class="fa-solid fa-square-root-variable"></i></span>
+            <span class="ach-mark">Olympiad</span>
+          </div>
+          <h3>National Round Qualifier — BdMO</h3>
+          <p>Qualified for the National Round of the Bangladesh Mathematical Olympiad, demonstrating strong quantitative and analytical problem-solving.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DUAL TIMELINE SNAPSHOT ============ -->
+  <section id="home-journey" class="section-tight">
+    <div class="container">
+      <div class="dual-timeline">
+        <!-- Academic Column -->
+        <div>
+          <div class="section-head-row reveal" style="margin-bottom:18px">
+            <h3 class="track-heading"><i class="fa-solid fa-graduation-cap"></i> Education</h3>
+            <a class="btn btn-outline btn-sm" href="education.html">Details →</a>
+          </div>
+          <div class="timeline">
+            <div class="t-item featured reveal">
+              <div class="t-card glass">
+                <div class="t-meta">
+                  <span class="t-date">Oct 2023 — Present</span>
+                  <span class="t-eqf">EQF Level 6</span>
+                </div>
+                <h3>B.Sc. in Civil Engineering</h3>
+                <h4>Mymensingh Engineering College · University of Dhaka</h4>
+                <p>Structural, Geotechnical, Transportation, Water Resources &amp; Environmental Engineering, Surveying, CAD, and Civil Engineering Research.</p>
+              </div>
+            </div>
+            <div class="t-item reveal">
+              <div class="t-card glass">
+                <div class="t-meta">
+                  <span class="t-date">Sep 2020 — Feb 2023</span>
+                  <span class="t-eqf">EQF Level 4</span>
+                </div>
+                <h3>Higher Secondary Certificate (Science)</h3>
+                <h4>Shahdowla Government College, Rajshahi</h4>
+                <p>Physics, Chemistry, Higher Mathematics, Biology &amp; ICT with intensive analytical and laboratory coursework.</p>
+              </div>
+            </div>
+            <div class="t-item reveal">
+              <div class="t-card glass">
+                <div class="t-meta">
+                  <span class="t-date">Jan 2015 — May 2020</span>
+                  <span class="t-eqf">EQF Level 3</span>
+                </div>
+                <h3>Secondary School Certificate (Science)</h3>
+                <h4>Manigram High School, Bagha, Rajshahi</h4>
+                <p>Foundational science education building quantitative reasoning and problem-solving skills.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Leadership & Experience Column -->
+        <div>
+          <div class="section-head-row reveal" style="margin-bottom:18px">
+            <h3 class="track-heading"><i class="fa-solid fa-briefcase"></i> Experience &amp; Leadership</h3>
+            <a class="btn btn-outline btn-sm" href="experience.html">All Roles →</a>
+          </div>
+          <div class="timeline">
+            <div class="t-item featured reveal">
+              <div class="t-card glass">
+                <div class="t-meta"><span class="t-date">May 2026 — Present</span></div>
+                <h3>Content Writer</h3>
+                <h4>Youth School for Social Entrepreneurs (YSSE)</h4>
+                <p>Authoring research-backed articles, blogs, and digital campaigns on youth leadership, entrepreneurship, and social impact.</p>
+              </div>
+            </div>
+            <div class="t-item reveal">
+              <div class="t-card glass">
+                <div class="t-meta"><span class="t-date">Oct 2024 — Present</span></div>
+                <h3>Question &amp; Solution Book Moderator</h3>
+                <h4>Pacemaker Academic &amp; Admission Programme</h4>
+                <p>Moderating and quality-assuring SSC &amp; HSC examination question banks, model tests, and revision publications.</p>
+              </div>
+            </div>
+            <div class="t-item featured reveal">
+              <div class="t-card glass">
+                <div class="t-meta"><span class="t-date">Feb 2021 — Present</span></div>
+                <h3>Secretary of Education, Science &amp; Technology</h3>
+                <h4>Rokto Bondhu Secchasebi Songothon (Central Committee)</h4>
+                <p>Steering national blood-donation drives, emergency donor coordination, and STEM/public-health awareness initiatives.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RESEARCH & FIELD GALLERY PREVIEW ============ -->
+  <section id="home-research" class="section-tight">
+    <div class="container">
+      <div class="section-head-row reveal">
+        <div class="section-head-left">
+          <div class="eyebrow">Research &amp; Fieldwork</div>
+          <h2>Publications &amp; Campus Frames</h2>
+          <p>Exploring innovative construction materials alongside active campus and field engagement.</p>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-outline btn-sm" href="research.html">Research Page →</a>
+          <a class="btn btn-outline btn-sm" href="certificates.html">17+ Certificates →</a>
+        </div>
+      </div>
+
+      <div id="home-research-preview" class="research-project-list" style="margin-top:0;margin-bottom:28px">
+        <article class="research-row glass reveal">
+          <div class="research-row-main">
+            <span class="badge">Research Focus</span>
+            <h3>Emerging Construction Materials &amp; Sustainable Civil Infrastructure</h3>
+            <p>Conducting review studies on next-generation concrete composites, lightweight/floating concrete systems, and climate-adaptive infrastructure resilience.</p>
+          </div>
+          <div class="research-actions">
+            <a class="btn btn-outline btn-sm" href="research.html"><i class="fa-solid fa-book-open"></i> View Research</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="shot-grid reveal" data-grid="gallery" data-limit="4">
+        <div class="shot glass" data-group="home-gallery" data-title="Campus &amp; Engineering Fieldwork"><img alt="Fieldwork highlight" loading="lazy" src="assets/photos/hero.jpg"/><span class="plus"><i class="fa-solid fa-expand"></i></span></div>
+        <div class="shot glass" data-group="home-gallery" data-title="Field &amp; Nature Exploration"><img alt="Nature and site exploration" loading="lazy" src="assets/photos/nature.jpg"/><span class="plus"><i class="fa-solid fa-expand"></i></span></div>
+        <div class="shot glass" data-group="home-gallery" data-title="Academic &amp; Leadership Portrait"><img alt="Formal portrait" loading="lazy" src="assets/photos/formal.jpg"/><span class="plus"><i class="fa-solid fa-expand"></i></span></div>
+        <div class="shot glass" data-group="home-gallery" data-title="Mymensingh Engineering College"><img alt="Profile portrait" loading="lazy" src="assets/photos/profile.jpg"/><span class="plus"><i class="fa-solid fa-expand"></i></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ADMIN MANAGED SECTIONS ============ -->
+  <div id="managed-sections" class="managed-sections" aria-live="polite"></div>
+
+  <!-- ============ CTA BANNER ============ -->
+  <section class="section-tight">
+    <div class="container">
+      <div class="cta-banner glass reveal">
+        <div class="cta-banner-copy">
+          <div class="eyebrow">Collaborate</div>
+          <h2>Let's Build Something Impactful Together</h2>
+          <p>Available for civil engineering internships, research collaborations, youth leadership programs, and technical writing opportunities.</p>
+        </div>
+        <div class="cta-banner-actions">
+          <a class="btn" href="contact.html"><i class="fa-regular fa-envelope"></i> Get in Touch</a>
+          <a class="btn btn-outline" href="https://www.linkedin.com/in/md-sarwar-mahamud/" target="_blank" rel="noopener"><i class="fa-brands fa-linkedin-in"></i> LinkedIn</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><a href="index.html">Sarwar<span>.</span></a></div>
+          <p>Civil Engineering student at Mymensingh Engineering College (University of Dhaka), dedicated to structural innovation, research, and community leadership.</p>
+          <div class="social-row">
+            <a aria-label="Email" href="mailto:mdsmsakib2003@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a aria-label="WhatsApp" href="https://wa.me/8801521736354" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/md-sarwar-mahamud/" rel="noopener" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a aria-label="Facebook" href="https://www.facebook.com/md.sarwar.mahamud03" rel="noopener" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a aria-label="X" href="https://x.com/sarwar_mahamud0" rel="noopener" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Portfolio</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="skills.html">Technical Skills</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="experience.html">Experience</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Credentials</h4>
+          <ul class="footer-links">
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="training.html">Trainings</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="travels.html">Travels</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:mdsmsakib2003@gmail.com"><i class="fa-regular fa-envelope"></i> mdsmsakib2003@gmail.com</a></li>
+            <li><a href="tel:+8801521736354"><i class="fa-solid fa-phone"></i> +880 1521-736354</a></li>
+            <li><a data-pdf-cat="cv" href="Md_Sarwar_Mahamud_CV.pdf"><i class="fa-regular fa-file-pdf"></i> View Curriculum Vitae</a></li>
+            <li><a href="contact.html"><i class="fa-regular fa-paper-plane"></i> Contact Page</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <div>
+          <h3>Md. Sarwar Mahamud</h3>
+          <div class="sub">Civil Engineering Student · Research Enthusiast · Volunteer Leader · Content Writer</div>
+        </div>
+        <div class="rev">© 2026 Md. Sarwar Mahamud · All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox">
+    <button aria-label="Close" class="lightbox-close" id="lightbox-close">×</button>
+    <button aria-label="Previous" class="lightbox-nav lightbox-prev" id="lightbox-prev">❮</button>
+    <img alt="Enlarged view" id="lightbox-img"/>
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+    <button aria-label="Next" class="lightbox-nav lightbox-next" id="lightbox-next">❯</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="site.js" type="module"></script>
+</body>
+</html>

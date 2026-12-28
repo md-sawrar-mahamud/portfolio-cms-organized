@@ -1,0 +1,19 @@
+{
+  "name": "sarwar-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.6"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.9",
+    "express": "^4.21.2",
+    "mongodb": "^6.9.0",
+    "mongoose": "^9.11.4"
+  }
+}

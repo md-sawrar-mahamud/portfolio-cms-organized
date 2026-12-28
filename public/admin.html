@@ -1,0 +1,2643 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="robots" content="noindex"/>
+  <title>Admin Control Center — Sarwar Portfolio CMS</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #060d1a;
+      --bg-soft: #0b1629;
+      --card: #0f1d35;
+      --card-2: #152644;
+      --fg: #eef4ff;
+      --mute: #94a6c4;
+      --line: rgba(148, 184, 255, 0.14);
+      --line-strong: rgba(148, 184, 255, 0.28);
+      --acc: #3b82f6;
+      --acc-2: #60a5fa;
+      --ok: #10b981;
+      --warn: #f59e0b;
+      --bad: #ef4444;
+      --sidebar-w: 268px;
+      color-scheme: dark;
+    }
+
+    html.light {
+      --bg: #f3f6fc;
+      --bg-soft: #eaf0fa;
+      --card: #ffffff;
+      --card-2: #f8faff;
+      --fg: #0b172a;
+      --mute: #586782;
+      --line: rgba(15, 35, 70, 0.11);
+      --line-strong: rgba(15, 35, 70, 0.22);
+      --acc: #2563eb;
+      --acc-2: #1d4ed8;
+      --ok: #059669;
+      --warn: #b45309;
+      --bad: #dc2626;
+      color-scheme: light;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14.5px/1.55 'Inter', system-ui, sans-serif;
+      min-height: 100dvh;
+    }
+    h1, h2, h3, h4 { font-family: 'Sora', sans-serif; margin: 0; letter-spacing: -0.02em; }
+    a { color: var(--acc-2); text-decoration: none; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 2px solid var(--acc-2); outline-offset: 2px; border-radius: 6px; }
+
+    /* ---------- Auth Screens ---------- */
+    .auth-wrap {
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(59, 130, 246, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 80%, rgba(16, 185, 129, 0.10), transparent 45%),
+        var(--bg);
+    }
+    .auth-card {
+      width: 100%;
+      max-width: 420px;
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      border-radius: 20px;
+      padding: 32px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    }
+    .auth-brand {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .auth-logo { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.35rem; color: var(--fg); }
+    .auth-logo span { color: var(--acc); }
+    .pw-box { position: relative; }
+    .pw-box input { padding-right: 42px; }
+    .pw-eye {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      background: none;
+      border: 0;
+      color: var(--mute);
+      cursor: pointer;
+      padding: 6px;
+    }
+
+    /* ---------- App Shell ---------- */
+    .shell {
+      display: grid;
+      grid-template-columns: var(--sidebar-w) minmax(0, 1fr);
+      min-height: 100dvh;
+    }
+
+    .sidebar {
+      background: var(--bg-soft);
+      border-right: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      height: 100dvh;
+      overflow-y: auto;
+      padding: 18px 12px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 60;
+      scrollbar-width: thin;
+    }
+
+    .sb-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 10px 14px;
+      border-bottom: 1px solid var(--line);
+      margin-bottom: 6px;
+    }
+    .sb-brand { font-family: 'Sora', sans-serif; font-weight: 800; font-size: 1.2rem; color: var(--fg); }
+    .sb-brand span { color: var(--acc); }
+    .sb-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.15);
+      color: var(--acc-2);
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .sb-group {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.68rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--mute);
+      padding: 10px 12px 4px;
+    }
+
+    .sb-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--mute);
+      font: 500 13.8px 'Inter', sans-serif;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+    .sb-btn i { width: 18px; text-align: center; font-size: 0.92rem; }
+    .sb-btn:hover { background: var(--card); color: var(--fg); }
+    .sb-btn.active {
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      color: #ffffff;
+      font-weight: 600;
+      box-shadow: 0 6px 18px rgba(59, 130, 246, 0.28);
+    }
+    .sb-pill {
+      margin-left: auto;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.7rem;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      color: inherit;
+    }
+    .sb-pill.unread { background: var(--bad); color: #fff; }
+
+    .workspace {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+      padding: 12px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tb-left { display: flex; align-items: center; gap: 12px; }
+    .tb-left h1 { font-size: 1.15rem; }
+    .tb-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .mob-menu-btn {
+      display: none;
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--card);
+      color: var(--fg);
+      cursor: pointer;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    main {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    section.panel { display: none; }
+    section.panel.on { display: block; animation: fadeUp 0.22s ease; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ---------- Cards, Forms & Grids ---------- */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+    }
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .card-head h3 { font-size: 1.06rem; }
+    .hint { color: var(--mute); font-size: 13px; margin: 4px 0 0; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 20px; }
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 18px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .kpi:hover { transform: translateY(-2px); border-color: var(--acc-2); }
+    .kpi-top { display: flex; justify-content: space-between; align-items: center; color: var(--mute); font-size: 0.8rem; margin-bottom: 8px; }
+    .kpi-top i { color: var(--acc-2); font-size: 1rem; }
+    .kpi-num { font-family: 'Sora', sans-serif; font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+
+    label { display: block; font-weight: 600; font-size: 13px; margin: 12px 0 5px; color: var(--fg); }
+    .grid-2 > div > label:first-child,
+    .grid-3 > div > label:first-child { margin-top: 0; }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="email"],
+    input[type="url"],
+    input[type="number"],
+    input[type="date"],
+    input:not([type]),
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--line-strong);
+      border-radius: 10px;
+      background: var(--bg-soft);
+      color: var(--fg);
+      font: inherit;
+      transition: border-color 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus { border-color: var(--acc-2); outline: none; }
+    textarea { min-height: 105px; resize: vertical; }
+
+    .check-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      margin-top: 14px;
+    }
+    .check-lbl {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13.5px;
+      margin: 0;
+      cursor: pointer;
+    }
+    .check-lbl input { width: 17px; height: 17px; accent-color: var(--acc); }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      background: linear-gradient(135deg, var(--acc), var(--acc-2));
+      color: #ffffff;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 10px 18px;
+      font: 600 13.8px 'Inter', sans-serif;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+    .btn:hover { opacity: 0.93; transform: translateY(-1px); color: #fff; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+    .btn.ghost {
+      background: var(--card-2);
+      color: var(--fg);
+      border-color: var(--line-strong);
+    }
+    .btn.sm {
+      padding: 6px 11px;
+      font-size: 12.5px;
+      border-radius: 8px;
+      background: transparent;
+      color: var(--acc-2);
+      border: 1px solid var(--line-strong);
+    }
+    .btn.sm:hover { border-color: var(--acc-2); background: rgba(59, 130, 246, 0.1); }
+    .btn.sm.bad { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 45%, transparent); }
+    .btn.sm.bad:hover { background: color-mix(in srgb, var(--bad) 12%, transparent); }
+    .btn-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+
+    /* ---------- Sortable Item Lists ---------- */
+    .list { display: grid; gap: 8px; margin-top: 12px; }
+    .list .row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      padding: 11px 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card-2);
+      flex-wrap: wrap;
+    }
+    .row.drag { opacity: 0.4; outline: 2px dashed var(--acc); }
+    .grip { cursor: grab; font-size: 18px; color: var(--mute); padding: 0 4px; user-select: none; }
+    .mv {
+      background: var(--card);
+      border: 1px solid var(--line-strong);
+      color: var(--fg);
+      border-radius: 7px;
+      cursor: pointer;
+      padding: 4px 8px;
+      font-size: 11px;
+    }
+    .row img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; border: 1px solid var(--line); }
+    .row .grow { flex: 1; min-width: 180px; }
+    .row .grow strong { display: block; font-size: 14px; }
+    .row .grow small { color: var(--mute); font-size: 12.5px; }
+    .tag-pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.14);
+      color: var(--acc-2);
+    }
+    .tag-pill.gold { background: rgba(245, 158, 11, 0.16); color: var(--warn); }
+    .tag-pill.ok { background: rgba(16, 185, 129, 0.15); color: var(--ok); }
+    .edit {
+      flex-basis: 100%;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 10px;
+      border-top: 1px solid var(--line);
+      margin-top: 6px;
+    }
+    .edit input, .edit select { flex: 1; min-width: 170px; }
+
+    /* ---------- Image Preview Uploader ---------- */
+    .img-field {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      flex-wrap: wrap;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card-2);
+      margin-top: 6px;
+    }
+    .img-field img {
+      width: 78px;
+      height: 78px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid var(--line-strong);
+      background: var(--bg);
+    }
+    .img-field-controls { flex: 1; min-width: 210px; display: grid; gap: 8px; }
+
+    /* ---------- Repeatable Mini-Rows ---------- */
+    .mini-rows { display: grid; gap: 10px; margin-top: 8px; }
+    .mini-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      background: var(--card-2);
+      border: 1px solid var(--line);
+    }
+
+    /* ---------- Inbox Cards ---------- */
+    .msg-card {
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--card-2);
+      margin-bottom: 12px;
+    }
+    .msg-card.unread { border-left: 4px solid var(--acc); background: color-mix(in srgb, var(--acc) 7%, var(--card-2)); }
+    .msg-head { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+    .msg-body { white-space: pre-wrap; color: var(--fg); margin: 10px 0 12px; font-size: 14px; }
+
+    /* ---------- Page Content Tiles ---------- */
+    .content-page-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .content-page-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 6px;
+      min-height: 96px;
+      padding: 15px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card-2);
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.18s, transform 0.18s;
+    }
+    .content-page-tile:hover { border-color: var(--acc-2); transform: translateY(-2px); }
+    .content-page-name { font-weight: 700; font-size: 0.96rem; }
+    .content-page-state { font-size: 0.76rem; color: var(--mute); }
+    .content-page-action { margin-top: auto; color: var(--acc-2); font-size: 0.8rem; font-weight: 600; }
+
+    /* ---------- Toast & Mobile Drawer ---------- */
+    #msg {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--fg);
+      color: var(--bg);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-weight: 600;
+      font-size: 13.5px;
+      display: none;
+      max-width: min(420px, calc(100vw - 32px));
+      z-index: 200;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .sb-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(3px);
+      z-index: 55;
+      display: none;
+    }
+    .sb-backdrop.open { display: block; }
+
+    @media (max-width: 960px) {
+      .shell { grid-template-columns: 1fr; }
+      .mob-menu-btn { display: inline-flex; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: min(290px, 86vw);
+        transform: translateX(-104%);
+        transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+        box-shadow: 20px 0 50px rgba(0, 0, 0, 0.45);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 680px) {
+      main { padding: 14px; }
+      .topbar { padding: 10px 14px; }
+      .card { padding: 16px; }
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      .content-page-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 440px) {
+      .kpi-grid, .content-page-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ============ SIGN IN ============ -->
+  <div id="auth-screen" class="auth-wrap">
+    <div id="login" class="auth-card">
+      <div class="auth-brand">
+        <div class="auth-logo">Sarwar<span>.</span> CMS</div>
+        <a href="/index.html" class="btn sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> Live Site</a>
+      </div>
+      <h2 style="margin-bottom:6px">Admin Sign In</h2>
+      <p class="hint" style="margin-bottom:16px">Sign in to manage every page, timeline, skill, photo, PDF, and inquiry.</p>
+      <label for="pw">Admin Password</label>
+      <div class="pw-box">
+        <input id="pw" type="password" autocomplete="current-password" placeholder="Enter admin password"/>
+        <button type="button" class="pw-eye" id="pw-eye" aria-label="Show password"><i class="fa-regular fa-eye"></i></button>
+      </div>
+      <div class="btn-bar">
+        <button class="btn" id="go" style="width:100%"><i class="fa-solid fa-right-to-bracket"></i> Sign In to Dashboard</button>
+      </div>
+      <p class="hint" style="margin-top:14px;display:flex;justify-content:space-between">
+        <a href="#" id="forgot">Forgot password?</a>
+        <a href="/index.html">← Back to Portfolio</a>
+      </p>
+      <p id="lmsg" class="hint" role="status" style="margin-top:10px"></p>
+    </div>
+
+    <div id="reset" class="auth-card" hidden>
+      <div class="auth-brand"><div class="auth-logo">Sarwar<span>.</span> CMS</div></div>
+      <h2 style="margin-bottom:8px">Set a New Password</h2>
+      <label for="np1">New Password (at least 10 characters)</label>
+      <input id="np1" type="password" autocomplete="new-password"/>
+      <label for="np2">Confirm New Password</label>
+      <input id="np2" type="password" autocomplete="new-password"/>
+      <div class="btn-bar"><button class="btn" id="rgo" style="width:100%">Save New Password</button></div>
+    </div>
+  </div>
+
+  <!-- ============ FULL ADMIN DASHBOARD ============ -->
+  <div id="app" class="shell" hidden>
+    <div id="sb-backdrop" class="sb-backdrop"></div>
+
+    <aside id="sidebar" class="sidebar" aria-label="Admin sections">
+      <div class="sb-head">
+        <div class="sb-brand">Sarwar<span>.</span> CMS</div>
+        <span class="sb-badge">v4.0</span>
+      </div>
+
+      <div class="sb-group">Core</div>
+      <button type="button" class="sb-btn active" data-tab="overview"><i class="fa-solid fa-gauge-high"></i> Overview</button>
+      <button type="button" class="sb-btn" data-tab="inbox"><i class="fa-solid fa-inbox"></i> Inbox <span class="sb-pill" id="cnt-inbox">0</span></button>
+
+      <div class="sb-group">Identity &amp; Home</div>
+      <button type="button" class="sb-btn" data-tab="hero"><i class="fa-solid fa-wand-magic-sparkles"></i> Hero &amp; Brand</button>
+      <button type="button" class="sb-btn" data-tab="about"><i class="fa-solid fa-id-card"></i> About &amp; Bento</button>
+      <button type="button" class="sb-btn" data-tab="stats"><i class="fa-solid fa-chart-simple"></i> Impact Stats <span class="sb-pill" id="cnt-stats">0</span></button>
+
+      <div class="sb-group">Portfolio Sections</div>
+      <button type="button" class="sb-btn" data-tab="education"><i class="fa-solid fa-graduation-cap"></i> Education <span class="sb-pill" id="cnt-education">0</span></button>
+      <button type="button" class="sb-btn" data-tab="skills"><i class="fa-solid fa-compass-drafting"></i> Skills <span class="sb-pill" id="cnt-skills">0</span></button>
+      <button type="button" class="sb-btn" data-tab="training"><i class="fa-solid fa-certificate"></i> Trainings <span class="sb-pill" id="cnt-training">0</span></button>
+      <button type="button" class="sb-btn" data-tab="experience"><i class="fa-solid fa-briefcase"></i> Experience <span class="sb-pill" id="cnt-experience">0</span></button>
+      <button type="button" class="sb-btn" data-tab="achievements"><i class="fa-solid fa-trophy"></i> Achievements <span class="sb-pill" id="cnt-achievements">0</span></button>
+      <button type="button" class="sb-btn" data-tab="research"><i class="fa-solid fa-flask"></i> Research &amp; CV PDFs <span class="sb-pill" id="cnt-research">0</span></button>
+
+      <div class="sb-group">Media &amp; Pages</div>
+      <button type="button" class="sb-btn" data-tab="photos"><i class="fa-solid fa-images"></i> Photos &amp; Certs <span class="sb-pill" id="cnt-photos">0</span></button>
+      <button type="button" class="sb-btn" data-tab="trips"><i class="fa-solid fa-earth-asia"></i> Travels <span class="sb-pill" id="cnt-trips">0</span></button>
+      <button type="button" class="sb-btn" data-tab="pages"><i class="fa-solid fa-layer-group"></i> Pages &amp; Sections</button>
+
+      <div class="sb-group">Settings</div>
+      <button type="button" class="sb-btn" data-tab="contact"><i class="fa-solid fa-address-book"></i> Contact &amp; Footer</button>
+      <button type="button" class="sb-btn" data-tab="settings"><i class="fa-solid fa-sliders"></i> Menu &amp; Security</button>
+    </aside>
+
+    <div class="workspace">
+      <header class="topbar">
+        <div class="tb-left">
+          <button type="button" class="mob-menu-btn" id="mob-menu" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+          <h1 id="panel-title">Dashboard Overview</h1>
+        </div>
+        <div class="tb-right">
+          <button type="button" class="btn sm" id="adm-theme" aria-label="Switch theme"><i class="fa-solid fa-circle-half-stroke"></i> Theme</button>
+          <a href="/index.html" target="_blank" class="btn sm"><i class="fa-solid fa-arrow-up-right-from-square"></i> View Live Site</a>
+          <button type="button" class="btn sm bad" id="out"><i class="fa-solid fa-power-off"></i> Sign Out</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- ==================== 1. OVERVIEW ==================== -->
+        <section id="sec-overview" class="panel on">
+          <div class="kpi-grid" id="overview-kpis"></div>
+
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Quick Actions</h3>
+                  <p class="hint">Jump straight to frequent editing workflows.</p>
+                </div>
+              </div>
+              <div class="btn-bar" style="margin-top:8px">
+                <button type="button" class="btn" data-goto="hero"><i class="fa-solid fa-wand-magic-sparkles"></i> Edit Hero &amp; Bio</button>
+                <button type="button" class="btn ghost" data-goto="skills"><i class="fa-solid fa-plus"></i> Manage Skills</button>
+                <button type="button" class="btn ghost" data-goto="research"><i class="fa-regular fa-file-pdf"></i> Upload CV / Paper</button>
+                <button type="button" class="btn ghost" data-goto="photos"><i class="fa-solid fa-upload"></i> Upload Photos / Certs</button>
+                <button type="button" class="btn ghost" data-goto="inbox"><i class="fa-solid fa-envelope-open-text"></i> Check Inbox</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h3>Backend &amp; Storage Health</h3>
+                  <p class="hint">Live status of your portfolio CMS infrastructure.</p>
+                </div>
+              </div>
+              <div id="sys-status" class="list" style="margin-top:6px"></div>
+              <div class="btn-bar">
+                <button type="button" class="btn sm" id="seed-missing"><i class="fa-solid fa-arrows-rotate"></i> Populate Any Empty Tabs with Site Defaults</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. INBOX ==================== -->
+        <section id="sec-inbox" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Visitor Contact Inquiries</h3>
+                <p class="hint">Messages submitted through the Contact page form appear here in real time.</p>
+              </div>
+              <button type="button" class="btn sm" id="refresh-inbox"><i class="fa-solid fa-rotate"></i> Refresh</button>
+            </div>
+            <div id="inbox-list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. HERO & BRAND ==================== -->
+        <section id="sec-hero" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>Brand, Hero Copy &amp; Typewriter Roles</h3>
+                <p class="hint">Controls your navbar brand mark and the flagship Hero section on the homepage.</p>
+              </div>
+              <button type="button" class="btn sm bad" id="reset-hero">Load Default Hero</button>
+            </div>
+
+            <div class="grid-2">
+              <div>
+                <label for="p-brand">Navbar Brand Name</label>
+                <input id="p-brand" placeholder="Sarwar"/>
+              </div>
+              <div>
+                <label for="p-brand-tag">Navbar Pill Tag</label>
+                <input id="p-brand-tag" placeholder="CE · DU"/>
+              </div>
+              <div>
+                <label for="p-status">Availability Status Badge</label>
+                <input id="p-status" placeholder="Open to Research & Engineering Opportunities"/>
+              </div>
+              <div>
+                <label for="p-eyebrow">Location Eyebrow</label>
+                <input id="p-eyebrow" placeholder="Mymensingh, Bangladesh"/>
+              </div>
+              <div>
+                <label for="p-fname">First Name / Prefix</label>
+                <input id="p-fname" placeholder="Md."/>
+              </div>
+              <div>
+                <label for="p-hname">Highlighted Gradient Name</label>
+                <input id="p-hname" placeholder="Sarwar Mahamud"/>
+              </div>
+            </div>
+
+            <label for="p-roles">Animated Typewriter Roles (one role per line)</label>
+            <textarea id="p-roles" rows="5" placeholder="Civil Engineering Student · MEC (DU)"></textarea>
+
+            <label for="p-lede">Hero Introduction Paragraph</label>
+            <textarea id="p-lede" rows="4"></textarea>
+
+            <div class="grid-2" style="margin-top:14px">
+              <div>
+                <label>Hero Portrait Photo</label>
+                <div class="img-field">
+                  <img id="prev-profile-img" src="assets/photos/profile.jpg" alt="Portrait preview"/>
+                  <div class="img-field-controls">
+                    <input id="p-profile-img" placeholder="assets/photos/profile.jpg or https://..."/>
+                    <input id="file-profile-img" type="file" accept="image/*"/>
+                  </div>
+                </div>
+              </div>
+              <div>
+                <label>Hero Background Photo</label>
+                <div class="img-field">
+                  <img id="prev-herobg-img" src="assets/photos/hero.jpg" alt="Hero background preview"/>
+                  <div class="img-field-controls">
+                    <input id="p-herobg-img" placeholder="assets/photos/hero.jpg or https://..."/>
+                    <input id="file-herobg-img" type="file" accept="image/*"/>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="grid-2" style="margin-top:12px">
+              <div>
+                <label for="p-cap-l">Portrait Card Caption (Left)</label>
+                <input id="p-cap-l" placeholder="Mymensingh Engineering College (DU)"/>
+              </div>
+              <div>
+                <label for="p-cap-r">Portrait Card Badge (Right)</label>
+                <input id="p-cap-r" placeholder="B.Sc. Civil Eng."/>
+              </div>
+            </div>
+
+            <h3 style="font-size:.98rem;margin:20px 0 6px">Floating Hero Achievement Badges</h3>
+            <div class="grid-2">
+              <div class="mini-row" style="grid-template-columns:1fr">
+                <label style="margin-top:0">Top-Left Badge (Icon · Title · Subtitle)</label>
+                <input id="p-b1-icon" placeholder="fa-solid fa-trophy"/>
+                <input id="p-b1-title" placeholder="Champion · Truss Formers"/>
+                <input id="p-b1-sub" placeholder="ecCEentric-26 Structural Contest"/>
+              </div>
+              <div class="mini-row" style="grid-template-columns:1fr">
+                <label style="margin-top:0">Bottom-Right Badge (Icon · Title · Subtitle)</label>
+                <input id="p-b2-icon" placeholder="fa-solid fa-award"/>
+                <input id="p-b2-title" placeholder="Best Campus Ambassador"/>
+                <input id="p-b2-sub" placeholder="ASCE Student Chapter DUET"/>
+              </div>
+            </div>
+
+            <div class="btn-bar">
+              <button type="button" class="btn" id="save-hero"><i class="fa-solid fa-floppy-disk"></i> Save Hero &amp; Brand</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. ABOUT & BENTO ==================== -->
+        <section id="sec-about" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h3>About Biography, Engineering Bento, DigComp &amp; Languages</h3>
+                <p class="hint">Updates both the standalone About page and the Engineering Focus Bento on Home.</p>
+              </div>
+            </div>
+
+            <label>About Page Portrait Photo</label>
+            <div class="img-field">
+              <img id="prev-about-img" src="assets/photos/formal.jpg" alt="About portrait"/>
+              <div class="img-field-controls">
+                <input id="p-about-img" placeholder="assets/photos/formal.jpg or https://..."/>
+                <input id="file-about-img" type="file" accept="image/*"/>
+              </div>
+            </div>
+
+            <label for="p-about-paras">About Biography Paragraphs (separate paragraphs with a blank line)</label>
+            <textarea id="p-about-paras" rows="7"></textarea>
+
+            <label>Portrait Quick-Fact Tiles (4 tiles under About photo)</label>
+            <div id="box-about-meta" class="mini-rows"></div>
+
+            <label>About Key Highlights (Icon class · Title · Subtitle)</label>
+            <div id="box-about-hl" class="mini-rows"></div>
+
+            <label for="p-bento-intro">Home Bento Intro Paragraph</label>
+            <textarea id="p-bento-intro" rows="3"></textarea>
+
+            <label>4 Core Civil Engineering Pillars (Icon class · Title · Description)</label>
+            <div id="box-pillars" class="mini-rows"></div>
+
+            <label>Digital Competence Bars — DigComp 2.1 (Label · Level text · % Width)</label>
+            <div id="box-digcomp" class="mini-rows"></div>
+
+            <label>Language Proficiency Cards (Language · CEFR Level · Note)</label>
+            <div id="box-langs" class="mini-rows"></div>
+
+            <div class="btn-bar">
+              <button type="button" class="btn" id="save-about"><i class="fa-solid fa-floppy-disk"></i> Save About &amp; Bento</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. IMPACT STATS ==================== -->
+        <section id="sec-stats" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="stat-form-title">Add / Edit Stat Counter</h3><p class="hint">Animated number counters displayed on the homepage.</p></div>
+              <button type="button" class="btn sm bad" data-seed="stats">Restore Default Stats</button>
+            </div>
+            <div class="grid-4">
+              <div><label for="st-num">Target Number</label><input id="st-num" type="number" placeholder="17"/></div>
+              <div><label for="st-suf">Suffix</label><input id="st-suf" placeholder="+"/></div>
+              <div><label for="st-lbl">Label</label><input id="st-lbl" placeholder="Certificates Earned"/></div>
+              <div><label for="st-ico">FontAwesome Icon</label><input id="st-ico" placeholder="fa-solid fa-certificate"/></div>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="stat-save">Save Stat Counter</button>
+              <button type="button" class="btn ghost" id="stat-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Active Stat Counters</h3>
+            <p class="hint">Drag ⠿ or click ▲ ▼ to reorder.</p>
+            <div id="list-stats" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. EDUCATION ==================== -->
+        <section id="sec-education" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="edu-form-title">Add / Edit Education Entry</h3><p class="hint">Appears on the Education page and Homepage Academic timeline.</p></div>
+              <button type="button" class="btn sm bad" data-seed="education">Restore Default Education</button>
+            </div>
+            <div class="grid-2">
+              <div><label for="ed-title">Degree / Certificate Title</label><input id="ed-title" placeholder="B.Sc. in Civil Engineering"/></div>
+              <div><label for="ed-inst">Institution / University</label><input id="ed-inst" placeholder="Mymensingh Engineering College · University of Dhaka"/></div>
+              <div><label for="ed-dates">Dates</label><input id="ed-dates" placeholder="Oct 2023 — Present"/></div>
+              <div><label for="ed-loc">City / Location</label><input id="ed-loc" placeholder="Mymensingh, Bangladesh"/></div>
+              <div><label for="ed-badge">Badge (e.g. EQF Level / GPA)</label><input id="ed-badge" placeholder="EQF Level 6"/></div>
+              <div><label for="ed-tags">Tags (comma-separated)</label><input id="ed-tags" placeholder="Structural, Geotechnical, CAD & BIM"/></div>
+            </div>
+            <label for="ed-desc">Coursework / Details</label>
+            <textarea id="ed-desc"></textarea>
+            <div class="check-row">
+              <label class="check-lbl"><input type="checkbox" id="ed-feat"/> Highlight with Gold Timeline Node (Featured)</label>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="edu-save">Save Education Entry</button>
+              <button type="button" class="btn ghost" id="edu-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Education Timeline</h3>
+            <div id="list-education" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. SKILLS ==================== -->
+        <section id="sec-skills" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="sk-form-title">Add / Edit Technical Skill</h3><p class="hint">Manage software, engineering, data, and leadership skill cards.</p></div>
+              <button type="button" class="btn sm bad" data-seed="skills">Restore Default Skills</button>
+            </div>
+            <div class="grid-2">
+              <div><label for="sk-title">Skill / Software Name</label><input id="sk-title" placeholder="AutoCAD & Civil 3D"/></div>
+              <div><label for="sk-badge">Badge Pill</label><input id="sk-badge" placeholder="CAD · Civil"/></div>
+              <div>
+                <label for="sk-cat">Filter Tab Category</label>
+                <select id="sk-cat">
+                  <option value="engineering">CAD, Structural &amp; BIM</option>
+                  <option value="data">GIS, Data &amp; IT</option>
+                  <option value="data engineering">Both Engineering &amp; GIS/Data</option>
+                  <option value="research">Research &amp; Leadership</option>
+                </select>
+              </div>
+              <div><label for="sk-ico">FontAwesome Icon Class</label><input id="sk-ico" placeholder="fa-solid fa-drafting-compass"/></div>
+            </div>
+            <label for="sk-desc">Short Description</label>
+            <textarea id="sk-desc" rows="2"></textarea>
+            <div class="check-row">
+              <label class="check-lbl"><input type="checkbox" id="sk-home" checked/> Feature on Homepage Technical Arsenal</label>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="sk-save">Save Skill</button>
+              <button type="button" class="btn ghost" id="sk-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>All Skills</h3>
+            <div id="list-skills" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. TRAINING ==================== -->
+        <section id="sec-training" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="tr-form-title">Add / Edit Training Program</h3><p class="hint">Manage specialized courses, certifications, and workshops.</p></div>
+              <button type="button" class="btn sm bad" data-seed="training">Restore Default Trainings</button>
+            </div>
+            <div class="grid-2">
+              <div><label for="tr-title">Program Title</label><input id="tr-title" placeholder="Youth in Climate Resilience Training Program"/></div>
+              <div><label for="tr-org">Organizing Institution</label><input id="tr-org" placeholder="Practical Action Bangladesh"/></div>
+              <div><label for="tr-dates">Dates</label><input id="tr-dates" placeholder="Dec 2025 — Jun 2026"/></div>
+              <div><label for="tr-loc">Location</label><input id="tr-loc" placeholder="Gazipur, Dhaka"/></div>
+              <div><label for="tr-badge">Duration / Badge (optional)</label><input id="tr-badge" placeholder="360 Hours"/></div>
+              <div>
+                <label for="tr-cat">Filter Category</label>
+                <select id="tr-cat">
+                  <option value="technical">Technical &amp; IT</option>
+                  <option value="resilience">Climate &amp; Emergency</option>
+                  <option value="youth">Leadership &amp; Youth</option>
+                </select>
+              </div>
+            </div>
+            <label for="tr-tags">Tags (comma-separated)</label>
+            <input id="tr-tags" placeholder="Climate Adaptation, DRR, Early Warning Systems"/>
+            <label for="tr-desc">Description</label>
+            <textarea id="tr-desc"></textarea>
+            <div class="check-row">
+              <label class="check-lbl"><input type="checkbox" id="tr-feat"/> Highlight with Gold Timeline Node (Featured)</label>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="tr-save">Save Training</button>
+              <button type="button" class="btn ghost" id="tr-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Training Timeline</h3>
+            <div id="list-training" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 9. EXPERIENCE ==================== -->
+        <section id="sec-experience" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="ex-form-title">Add / Edit Experience &amp; Leadership Role</h3><p class="hint">Appears on Experience page and optionally on the Homepage Dual Timeline.</p></div>
+              <button type="button" class="btn sm bad" data-seed="experience">Restore Default Experience</button>
+            </div>
+            <div class="grid-2">
+              <div><label for="ex-title">Role / Position Title</label><input id="ex-title" placeholder="Content Writer"/></div>
+              <div><label for="ex-org">Organization</label><input id="ex-org" placeholder="Youth School for Social Entrepreneurs (YSSE)"/></div>
+              <div><label for="ex-dates">Dates</label><input id="ex-dates" placeholder="May 2026 — Present"/></div>
+              <div><label for="ex-loc">Location</label><input id="ex-loc" placeholder="Mymensingh, Bangladesh"/></div>
+              <div>
+                <label for="ex-cat">Filter Category</label>
+                <select id="ex-cat">
+                  <option value="leadership">Leadership &amp; Service</option>
+                  <option value="editorial">Editorial &amp; Journalism</option>
+                  <option value="academic">Academic &amp; Training</option>
+                  <option value="leadership academic">Leadership + Academic</option>
+                  <option value="academic editorial">Academic + Editorial</option>
+                </select>
+              </div>
+              <div><label for="ex-tags">Skill Tags (comma-separated)</label><input id="ex-tags" placeholder="Content Strategy, Editing, Digital Storytelling"/></div>
+            </div>
+            <label for="ex-desc">Responsibilities &amp; Impact</label>
+            <textarea id="ex-desc"></textarea>
+            <div class="check-row">
+              <label class="check-lbl"><input type="checkbox" id="ex-feat"/> Gold Featured Node</label>
+              <label class="check-lbl"><input type="checkbox" id="ex-home"/> Show on Homepage Timeline</label>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="ex-save">Save Experience</button>
+              <button type="button" class="btn ghost" id="ex-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Experience &amp; Leadership Timeline</h3>
+            <div id="list-experience" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 10. ACHIEVEMENTS ==================== -->
+        <section id="sec-achievements" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="ac-form-title">Add / Edit Achievement Card</h3><p class="hint">Manage awards, competition wins, Olympiad qualifiers, and recognitions.</p></div>
+              <button type="button" class="btn sm bad" data-seed="achievements">Restore Default Achievements</button>
+            </div>
+            <div class="grid-3">
+              <div><label for="ac-title">Title</label><input id="ac-title" placeholder="Champion, Truss Formers"/></div>
+              <div><label for="ac-mark">Category Label</label><input id="ac-mark" placeholder="Competition"/></div>
+              <div><label for="ac-ico">FontAwesome Icon</label><input id="ac-ico" placeholder="fa-solid fa-trophy"/></div>
+            </div>
+            <label for="ac-desc">Description</label>
+            <textarea id="ac-desc" rows="3"></textarea>
+            <div class="check-row">
+              <label class="check-lbl"><input type="checkbox" id="ac-home" checked/> Feature on Homepage Recognition Section</label>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="ac-save">Save Achievement</button>
+              <button type="button" class="btn ghost" id="ac-clear">Clear</button>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Achievements List</h3>
+            <div id="list-achievements" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 11. RESEARCH & PDFS ==================== -->
+        <section id="sec-research" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Research Focus Themes</h3><p class="hint">Two overarching research focus cards displayed at the top of the Research page.</p></div>
+            </div>
+            <div id="box-rthemes" class="mini-rows"></div>
+            <div class="btn-bar"><button type="button" class="btn" id="save-rthemes">Save Research Themes</button></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>Add / Edit Research Paper or Publication</h3><p class="hint">Appears on the Research page and Homepage Research preview.</p></div></div>
+            <div class="grid-2">
+              <div><label for="rt">Paper / Project Headline</label><input id="rt" placeholder="Full research paper title"/></div>
+              <div>
+                <label for="rtype">Paper Type</label>
+                <select id="rtype"><option>Review Paper</option><option>Research Article</option><option>Conference Paper</option><option>Case Study</option><option>Technical Report</option><option>Book Chapter</option><option>Working Paper</option><option>Other</option></select>
+              </div>
+            </div>
+            <div id="rtypeCustomWrap" hidden>
+              <label for="rtypeCustom">Custom Paper Type</label>
+              <input id="rtypeCustom" placeholder="Enter paper type"/>
+            </div>
+            <label for="rdesc">Abstract / Summary</label>
+            <textarea id="rdesc"></textarea>
+            <div class="grid-2">
+              <div><label for="rpdf">Upload PDF File (optional)</label><input id="rpdf" type="file" accept="application/pdf"/></div>
+              <div><label for="rwebsite">DOI / Journal Link (optional)</label><input id="rwebsite" inputmode="url" placeholder="https://doi.org/..."/></div>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="rsave">Save Research Paper</button>
+              <button type="button" class="btn ghost" id="rcancel">Clear</button>
+              <span class="hint" id="rstatus"></span>
+            </div>
+            <div id="rlist" class="list" style="margin-top:18px"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head"><div><h3>CV &amp; PDF Documents Manager</h3><p class="hint">Uploading a PDF with type “CV” automatically updates all “View CV” and “Download CV” buttons sitewide.</p></div></div>
+            <div class="grid-3">
+              <div><label for="dt">Document Title</label><input id="dt" placeholder="Md. Sarwar Mahamud — CV"/></div>
+              <div><label for="dc">Category</label><select id="dc"><option value="cv">CV (View &amp; Download CV buttons)</option><option value="paper">Research Paper PDF</option><option value="other">Other Document</option></select></div>
+              <div><label for="dl">External Link (optional)</label><input id="dl" inputmode="url" placeholder="https://..."/></div>
+            </div>
+            <label for="df">Select PDF File</label>
+            <input id="df" type="file" accept="application/pdf"/>
+            <div class="btn-bar"><button type="button" class="btn" id="dup"><i class="fa-solid fa-cloud-arrow-up"></i> Upload PDF</button></div>
+            <div id="dlist" class="list" style="margin-top:18px"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 12. PHOTOS & CERTIFICATES ==================== -->
+        <section id="sec-photos" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Upload Photos, Certificates &amp; Ambassador Badges</h3><p class="hint">Images are compressed automatically in your browser before uploading to Cloudinary, or you can add by URL.</p></div>
+              <button type="button" class="btn sm bad" data-seed="media">Restore Built-in Local Photos</button>
+            </div>
+            <div class="grid-3">
+              <div>
+                <label for="pk">Target Gallery</label>
+                <select id="pk">
+                  <option value="certificate">Certificates (Certificates page)</option>
+                  <option value="ambassador">Ambassador Programs (Achievements page)</option>
+                  <option value="gallery">Photo Gallery (Gallery &amp; Home)</option>
+                  <option value="profile">Hero Portrait</option>
+                  <option value="about">About Portrait</option>
+                  <option value="section">Extra Section Photos</option>
+                </select>
+              </div>
+              <div><label for="pt">Caption / Title (optional)</label><input id="pt" placeholder="Certificate or photo title"/></div>
+              <div><label for="pl">Website / Verification Link (optional)</label><input id="pl" inputmode="url" placeholder="https://..."/></div>
+            </div>
+            <div id="section-photo-target" hidden>
+              <label for="photo-section">Target Extra Section</label>
+              <select id="photo-section"></select>
+            </div>
+            <div class="grid-2" style="margin-top:8px">
+              <div>
+                <label for="pf">Upload Image Files (select multiple)</label>
+                <input id="pf" type="file" accept="image/*" multiple/>
+              </div>
+              <div>
+                <label for="purl">Or Direct Image URL / Local Path</label>
+                <input id="purl" placeholder="assets/certificates/c1.jpg or https://..."/>
+              </div>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="pup"><i class="fa-solid fa-cloud-arrow-up"></i> Upload / Add Photo</button>
+              <span id="pst" class="hint"></span>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Arrange &amp; Edit Media</h3><p class="hint">Choose a gallery below to reorder (drag ⠿ or ▲ ▼), edit captions/links, or delete.</p></div>
+              <select id="pv" style="width:auto;min-width:220px"></select>
+            </div>
+            <div id="plist" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 13. TRAVELS ==================== -->
+        <section id="sec-trips" class="panel">
+          <div class="card">
+            <h3>Add / Edit a Travel Story or Field Visit</h3>
+            <div class="grid-3">
+              <div><label for="tp">Place / Site</label><input id="tp" placeholder="Sylhet"/></div>
+              <div><label for="tc">Country</label><input id="tc" placeholder="Bangladesh"/></div>
+              <div><label for="td">Date Visited</label><input id="td" type="date"/></div>
+            </div>
+            <label for="ts">Story / Field Notes</label>
+            <textarea id="ts"></textarea>
+            <label for="tl">External Link (optional)</label>
+            <input id="tl" inputmode="url" placeholder="https://..."/>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="tadd">Save Trip</button>
+              <button type="button" class="btn ghost" id="tclear">Clear</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Attach Photos to a Trip</h3>
+            <div class="grid-2">
+              <div><label for="tsel">Select Trip</label><select id="tsel"></select></div>
+              <div><label for="tf">Choose Photos</label><input id="tf" type="file" accept="image/*" multiple/></div>
+            </div>
+            <div class="btn-bar"><button type="button" class="btn" id="tup">Upload Trip Photos</button></div>
+          </div>
+
+          <div class="card">
+            <h3>Published Trips</h3>
+            <div id="tlist" class="list"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 14. PAGES & SECTIONS ==================== -->
+        <section id="sec-pages" class="panel">
+          <div class="card">
+            <h3>Add Extra Content Section to Any Page</h3>
+            <p class="hint">Appends custom reorderable cards (with optional image &amp; photo gallery) below any page's built-in layout.</p>
+            <div class="grid-2">
+              <div>
+                <label for="sp">Target Page</label>
+                <select id="sp"><option value="index">Home</option><option value="about">About</option><option value="education">Education</option><option value="skills">Skills</option><option value="training">Training</option><option value="research">Research</option><option value="experience">Experience</option><option value="achievements">Achievements</option><option value="certificates">Certificates</option><option value="gallery">Gallery</option><option value="travels">Travels</option><option value="contact">Contact</option></select>
+              </div>
+              <div><label for="st">Section Heading</label><input id="st" placeholder="e.g. Structural Lab Projects"/></div>
+            </div>
+            <label for="sb">Body Copy</label>
+            <textarea id="sb"></textarea>
+            <label for="si">Optional Section Image</label>
+            <input id="si" type="file" accept="image/*"/>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="ssave">Save Section</button>
+              <button type="button" class="btn ghost" id="scancel">Clear</button>
+              <span class="hint" id="sstatus"></span>
+            </div>
+            <div style="margin-top:18px">
+              <label for="sfilter">Filter Existing Extra Sections</label>
+              <select id="sfilter" style="max-width:260px"><option value="">All Pages</option><option value="index">Home</option><option value="about">About</option><option value="education">Education</option><option value="skills">Skills</option><option value="training">Training</option><option value="research">Research</option><option value="experience">Experience</option><option value="achievements">Achievements</option><option value="certificates">Certificates</option><option value="gallery">Gallery</option><option value="travels">Travels</option><option value="contact">Contact</option></select>
+              <div id="slist" class="list"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Page Headline &amp; Copy Overrides</h3>
+            <p class="hint">Override the main headline, subtitle, or body of any built-in page.</p>
+            <div id="content-page-grid" class="content-page-grid"></div>
+            <div id="content-editor" hidden style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">
+              <div class="card-head">
+                <div><h3 id="content-editor-title">Edit Page</h3><p class="hint" id="content-editor-help"></p></div>
+                <button class="btn sm" id="content-close" type="button">← Back to Page Tiles</button>
+              </div>
+              <label for="cp">Page</label>
+              <select id="cp"><option value="index">Home</option><option value="about">About</option><option value="education">Education</option><option value="skills">Skills</option><option value="training">Training</option><option value="research">Research</option><option value="experience">Experience</option><option value="achievements">Achievements</option><option value="certificates">Certificates</option><option value="gallery">Gallery</option><option value="contact">Contact</option></select>
+              <label for="ch">Custom Headline</label><input id="ch"/>
+              <label for="cs">Custom Subtitle</label><input id="cs"/>
+              <label for="cb">Custom Body (leave blank to keep structured cards visible)</label><textarea id="cb" rows="5"></textarea>
+              <div class="grid-2">
+                <div><label for="cf">Upload Image (optional)</label><input id="cf" type="file" accept="image/*"/></div>
+                <div><label for="ci">Or Image URL</label><input id="ci" placeholder="https://..."/></div>
+              </div>
+              <div class="btn-bar">
+                <button class="btn" id="csave" type="button">Save Override</button>
+                <button class="btn sm bad" id="creset" type="button">Remove Override</button>
+                <span class="hint" id="cstatus"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Custom Standalone Pages (/page.html?slug=...)</h3>
+            <div class="grid-3">
+              <div><label for="gs">URL Slug</label><input id="gs" placeholder="projects"/></div>
+              <div><label for="gt">Page Title</label><input id="gt" placeholder="Engineering Projects"/></div>
+              <div><label for="gl">External Link (optional)</label><input id="gl" inputmode="url" placeholder="https://..."/></div>
+            </div>
+            <label for="gb">Page HTML / Text Content</label>
+            <textarea id="gb"></textarea>
+            <div class="btn-bar"><button type="button" class="btn" id="gsave">Save Standalone Page</button></div>
+            <div id="glist" class="list" style="margin-top:16px"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 15. CONTACT, SOCIALS & FOOTER ==================== -->
+        <section id="sec-contact" class="panel">
+          <div class="card">
+            <h3>Global Social Links, CTA Banner &amp; Footer</h3>
+            <p class="hint">Updates social icons, contact links, the Home CTA banner, and footer across all 13 pages.</p>
+            <div class="grid-3">
+              <div><label for="p-email">Email Address</label><input id="p-email" type="email"/></div>
+              <div><label for="p-phone">Phone (Dialable)</label><input id="p-phone" placeholder="+8801521736354"/></div>
+              <div><label for="p-whatsapp">WhatsApp URL</label><input id="p-whatsapp" placeholder="https://wa.me/8801521736354"/></div>
+              <div><label for="p-linkedin">LinkedIn URL</label><input id="p-linkedin"/></div>
+              <div><label for="p-facebook">Facebook URL</label><input id="p-facebook"/></div>
+              <div><label for="p-instagram">Instagram URL</label><input id="p-instagram"/></div>
+              <div><label for="p-twitter">X (Twitter) URL</label><input id="p-twitter"/></div>
+              <div><label for="p-website">Personal Website URL</label><input id="p-website"/></div>
+              <div><label for="p-cta-eye">Home CTA Eyebrow</label><input id="p-cta-eye"/></div>
+            </div>
+            <div class="grid-2">
+              <div><label for="p-cta-title">Home CTA Heading</label><input id="p-cta-title"/></div>
+              <div><label for="p-fname-foot">Footer Display Name</label><input id="p-fname-foot"/></div>
+            </div>
+            <label for="p-cta-body">Home CTA Description</label>
+            <textarea id="p-cta-body" rows="2"></textarea>
+            <label for="p-foot-bio">Footer Brand Bio</label>
+            <textarea id="p-foot-bio" rows="2"></textarea>
+            <div class="grid-2">
+              <div><label for="p-foot-tag">Footer Role Tagline</label><input id="p-foot-tag"/></div>
+              <div><label for="p-foot-copy">Copyright Line</label><input id="p-foot-copy"/></div>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="save-contact-global"><i class="fa-solid fa-floppy-disk"></i> Save Socials, CTA &amp; Footer</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div><h3 id="ct-form-title">Add / Edit Contact Page Card</h3><p class="hint">Cards displayed in the Contact Hub grid on contact.html.</p></div>
+              <button type="button" class="btn sm bad" data-seed="contacts">Restore Default Contact Cards</button>
+            </div>
+            <div class="grid-3">
+              <div><label for="ct-lbl">Card Label</label><input id="ct-lbl" placeholder="Email"/></div>
+              <div><label for="ct-disp">Visible Text</label><input id="ct-disp" placeholder="mdsmsakib2003@gmail.com"/></div>
+              <div><label for="ct-href">Target URL / mailto / tel</label><input id="ct-href" placeholder="mailto:mdsmsakib2003@gmail.com"/></div>
+              <div><label for="ct-ico">FontAwesome Icon</label><input id="ct-ico" placeholder="fa-solid fa-envelope"/></div>
+              <div><label for="ct-copy">One-Click Copy Value (optional)</label><input id="ct-copy" placeholder="mdsmsakib2003@gmail.com"/></div>
+            </div>
+            <div class="btn-bar">
+              <button type="button" class="btn" id="ct-save">Save Contact Card</button>
+              <button type="button" class="btn ghost" id="ct-clear">Clear</button>
+            </div>
+            <div id="list-contacts" class="list" style="margin-top:16px"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 16. MENU & SECURITY ==================== -->
+        <section id="sec-settings" class="panel">
+          <div class="card">
+            <div class="card-head">
+              <div><h3>Site Navigation Menu</h3><p class="hint">Edit labels &amp; links, drag ⠿ or ▲ ▼ to reorder, then save.</p></div>
+              <button type="button" class="btn sm bad" id="nreset">Load Default 12-Page Menu</button>
+            </div>
+            <div id="nlist" class="list"></div>
+            <div class="btn-bar">
+              <button type="button" class="btn sm" id="nadd">+ Add Custom Link</button>
+              <select id="npage" style="width:auto;min-width:160px"></select>
+              <button type="button" class="btn sm" id="npadd">+ Add Standalone Page</button>
+            </div>
+            <div class="btn-bar"><button type="button" class="btn" id="nsave"><i class="fa-solid fa-floppy-disk"></i> Save Navigation Menu</button></div>
+          </div>
+
+          <div class="card">
+            <h3>Admin Password &amp; Security</h3>
+            <p class="hint">Changing your password immediately invalidates active sessions on other devices.</p>
+            <div class="grid-3">
+              <div><label for="ac1">Current Password</label><input id="ac1" type="password" autocomplete="current-password"/></div>
+              <div><label for="ac2">New Password (10+ chars)</label><input id="ac2" type="password" autocomplete="new-password"/></div>
+              <div><label for="ac3">Repeat New Password</label><input id="ac3" type="password" autocomplete="new-password"/></div>
+            </div>
+            <div class="btn-bar"><button type="button" class="btn" id="acs"><i class="fa-solid fa-key"></i> Update Password</button></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div id="msg" role="status"></div>
+
+  <script type="module">
+    import { DEFAULT_PROFILE, DEFAULT_NAV, SEEDABLE_COLLECTIONS } from './defaults.js';
+
+    const $ = id => document.getElementById(id);
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    const thumb = (u, w) => String(u || '').includes('/upload/') ? u.replace('/upload/', `/upload/f_auto,q_auto,w_${w}/`) : String(u || '');
+    const say = t => {
+      const m = $('msg');
+      m.textContent = t;
+      m.style.display = 'block';
+      clearTimeout(say.t);
+      say.t = setTimeout(() => (m.style.display = 'none'), 3600);
+    };
+
+    /* ---------- Theme ---------- */
+    const applyAdmTheme = mode => {
+      document.documentElement.classList.toggle('light', mode === 'light');
+      try { localStorage.setItem('sm-theme', mode); } catch {}
+    };
+    applyAdmTheme(localStorage.getItem('sm-theme') || 'dark');
+    $('adm-theme').onclick = () => applyAdmTheme(document.documentElement.classList.contains('light') ? 'dark' : 'light');
+
+    /* ---------- State ---------- */
+    let token = sessionStorage.getItem('tok');
+    let state = {
+      settings: {},
+      capabilities: {},
+      stats: [],
+      education: [],
+      skills: [],
+      training: [],
+      experience: [],
+      achievements: [],
+      contacts: [],
+      research: [],
+      media: [],
+      documents: [],
+      travels: [],
+      sections: [],
+      pages: [],
+      content: [],
+      inquiries: []
+    };
+    let editId = { stats: null, education: null, skills: null, training: null, experience: null, achievements: null, contacts: null, trip: null, section: null, research: null };
+
+    const getProfile = () => ({ ...DEFAULT_PROFILE, ...(state.settings.profile || {}) });
+
+    /* ---------- API Helpers ---------- */
+    async function call(op, body = {}) {
+      const r = await fetch('/api', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json', authorization: 'Bearer ' + token },
+        body: JSON.stringify({ op, ...body })
+      });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        if (r.status === 401 && token && !['login', 'forgot', 'reset'].includes(op)) {
+          sessionStorage.removeItem('tok');
+          location.reload();
+        }
+        throw new Error(d.error || `Error ${r.status}`);
+      }
+      return d;
+    }
+
+    const get = (c, p = {}) =>
+      fetch('/api?' + new URLSearchParams({ c, ...p, _: Date.now() }), {
+        cache: 'no-store',
+        headers: token ? { authorization: 'Bearer ' + token } : {}
+      }).then(async r => {
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error || `Request failed (${r.status})`);
+        return d;
+      });
+
+    const run = async (fn, ok) => {
+      try {
+        await fn();
+        if (ok) say(ok);
+      } catch (e) {
+        say('Failed: ' + e.message);
+      }
+    };
+
+    function cleanUrl(v) {
+      v = String(v || '').trim();
+      if (!v) return '';
+      if (/^(mailto:|tel:|assets\/|\/|#)/i.test(v)) return v;
+      if (!/^https?:\/\//i.test(v)) v = 'https://' + v;
+      try {
+        const u = new URL(v);
+        if (!u.hostname.includes('.')) throw 0;
+        return u.href;
+      } catch {
+        throw new Error('Invalid website link');
+      }
+    }
+
+    /* ---------- Authentication ---------- */
+    $('pw-eye').onclick = () => {
+      const i = $('pw');
+      i.type = i.type === 'password' ? 'text' : 'password';
+    };
+    $('go').onclick = () =>
+      run(async () => {
+        const d = await call('login', { password: $('pw').value });
+        token = d.token;
+        sessionStorage.setItem('tok', token);
+        await start();
+      });
+    $('pw').onkeydown = e => { if (e.key === 'Enter') $('go').click(); };
+    $('forgot').onclick = e => {
+      e.preventDefault();
+      run(async () => {
+        const d = await call('forgot');
+        $('lmsg').textContent = d.message;
+      });
+    };
+    const resetHash = location.hash.match(/^#reset=([\w-]+)$/);
+    if (resetHash) {
+      $('login').hidden = true;
+      $('reset').hidden = false;
+      history.replaceState(null, '', location.pathname);
+    }
+    $('rgo').onclick = () =>
+      run(async () => {
+        if ($('np1').value !== $('np2').value) throw new Error('Passwords do not match');
+        await call('reset', { token: resetHash[1], password: $('np1').value });
+        $('reset').hidden = true;
+        $('login').hidden = false;
+        $('lmsg').textContent = 'Password updated. Sign in below.';
+      }, 'Password updated');
+
+    $('acs').onclick = () =>
+      run(async () => {
+        if ($('ac2').value !== $('ac3').value) throw new Error('New passwords do not match');
+        const d = await call('changepw', { current: $('ac1').value, password: $('ac2').value });
+        token = d.token;
+        sessionStorage.setItem('tok', token);
+        ['ac1', 'ac2', 'ac3'].forEach(i => ($(i).value = ''));
+      }, 'Password updated');
+
+    $('out').onclick = () => {
+      sessionStorage.removeItem('tok');
+      location.reload();
+    };
+
+    /* ---------- Sidebar Navigation ---------- */
+    const panelTitles = {
+      overview: 'Dashboard Overview',
+      inbox: 'Visitor Inquiries Inbox',
+      hero: 'Hero & Brand Identity',
+      about: 'About Page & Engineering Bento',
+      stats: 'Impact Stat Counters',
+      education: 'Education & Degrees',
+      skills: 'Technical & Professional Skills',
+      training: 'Trainings & Certifications',
+      experience: 'Experience & Leadership',
+      achievements: 'Achievements & Honors',
+      research: 'Research Publications & CV PDFs',
+      photos: 'Photos, Gallery & Certificates',
+      trips: 'Travels & Field Visits',
+      pages: 'Extra Sections, Overrides & Custom Pages',
+      contact: 'Contact Hub, Socials & Footer',
+      settings: 'Navigation Menu & Security'
+    };
+
+    const closeMobSidebar = () => {
+      $('sidebar').classList.remove('open');
+      $('sb-backdrop').classList.remove('open');
+    };
+    $('mob-menu').onclick = () => {
+      $('sidebar').classList.toggle('open');
+      $('sb-backdrop').classList.toggle('open');
+    };
+    $('sb-backdrop').onclick = closeMobSidebar;
+
+    function switchTab(tab) {
+      document.querySelectorAll('section.panel').forEach(s => s.classList.toggle('on', s.id === 'sec-' + tab));
+      document.querySelectorAll('.sb-btn[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      $('panel-title').textContent = panelTitles[tab] || 'Dashboard';
+      closeMobSidebar();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    $('sidebar').addEventListener('click', e => {
+      const b = e.target.closest('[data-tab]');
+      if (b) switchTab(b.dataset.tab);
+    });
+    document.addEventListener('click', e => {
+      const g = e.target.closest('[data-goto]');
+      if (g) switchTab(g.dataset.goto);
+    });
+
+    /* ---------- Compression & Cloudinary Upload ---------- */
+    async function compress(file, max = 1800) {
+      if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+      const bmp = await createImageBitmap(file);
+      const s = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      const c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * s);
+      c.height = Math.round(bmp.height * s);
+      const x = c.getContext('2d');
+      x.fillStyle = '#fff';
+      x.fillRect(0, 0, c.width, c.height);
+      x.drawImage(bmp, 0, 0, c.width, c.height);
+      const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.84));
+      return blob && blob.size < file.size ? new File([blob], file.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' }) : file;
+    }
+
+    async function upload(file, folder) {
+      const s = await call('sign', { folder });
+      const f = new FormData();
+      f.append('file', file);
+      f.append('api_key', s.apiKey);
+      f.append('timestamp', s.timestamp);
+      f.append('folder', s.folder);
+      f.append('signature', s.signature);
+      const r = await fetch(`https://api.cloudinary.com/v1_1/${s.cloud}/image/upload`, { method: 'POST', body: f });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error?.message || 'Image upload failed');
+      return { url: d.secure_url, public_id: d.public_id, rtype: 'image' };
+    }
+
+    async function uploadPdf(file) {
+      const s = await call('sign', { folder: 'research' });
+      const f = new FormData();
+      f.append('file', file);
+      f.append('api_key', s.apiKey);
+      f.append('timestamp', s.timestamp);
+      f.append('folder', s.folder);
+      f.append('signature', s.signature);
+      const r = await fetch(`https://api.cloudinary.com/v1_1/${s.cloud}/raw/upload`, { method: 'POST', body: f });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.error?.message || 'PDF upload failed');
+      return { pdf_url: d.secure_url, pdf_public_id: d.public_id, pdf_rtype: 'raw' };
+    }
+
+    /* ---------- Drag & Arrow Reorder ---------- */
+    const handle = '<span class="grip" title="Drag to reorder">⠿</span>';
+    const arrows = '<button type="button" class="mv" data-mv="-1" aria-label="Move up">▲</button><button type="button" class="mv" data-mv="1" aria-label="Move down">▼</button>';
+    const delBtn = id => `<button type="button" class="btn sm bad" data-del="${id}">Delete</button>`;
+    const fresh = id => { const b = $(id), n = b.cloneNode(false); b.replaceWith(n); return n; };
+
+    function sortable(box, onChange) {
+      let drag = null;
+      const ids = () => [...box.children].map(x => x.dataset.id).filter(Boolean);
+      box.querySelectorAll('.row').forEach(r => {
+        r.onmousedown = e => (r.draggable = !!e.target.closest('.grip'));
+        r.ondragstart = e => { drag = r; r.classList.add('drag'); e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', ''); };
+        r.ondragend = () => { r.classList.remove('drag'); r.draggable = false; drag = null; onChange(ids()); };
+        r.ondragover = e => {
+          e.preventDefault();
+          if (!drag || drag === r) return;
+          const b = r.getBoundingClientRect();
+          box.insertBefore(drag, e.clientY > b.top + b.height / 2 ? r.nextSibling : r);
+        };
+      });
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-mv]');
+        if (!b) return;
+        const r = b.closest('.row');
+        const up = +b.dataset.mv < 0;
+        const sib = up ? r.previousElementSibling : r.nextElementSibling;
+        if (!sib) return;
+        up ? box.insertBefore(r, sib) : box.insertBefore(sib, r);
+        onChange(ids());
+      });
+    }
+
+    const saveOrder = c => ids => run(() => call('reorder', { c, ids }), 'Order saved');
+
+    function bindDelete(box, table) {
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-del]');
+        if (!b || !confirm('Delete this item permanently?')) return;
+        run(async () => {
+          await call('delete', { c: table, id: b.dataset.del });
+          await refresh();
+        }, 'Deleted');
+      });
+    }
+
+    /* ---------- Auto-Seed Empty Collections on First Run ---------- */
+    async function seedMissingCollections() {
+      let seededAny = false;
+      for (const [col, docs] of Object.entries(SEEDABLE_COLLECTIONS)) {
+        if (!state[col]?.length) {
+          await call('seed_collection', { c: col, docs, replace: false });
+          seededAny = true;
+        }
+      }
+      if (!state.settings.profile) {
+        const existingIndexImg = (state.content || []).find(x => x.page === 'index')?.image;
+        const initProfile = { ...DEFAULT_PROFILE, ...(existingIndexImg ? { profile_image: existingIndexImg } : {}) };
+        await call('setting', { key: 'profile', value: initProfile });
+        seededAny = true;
+      }
+      if (!state.settings.nav?.length) {
+        await call('setting', { key: 'nav', value: DEFAULT_NAV });
+        seededAny = true;
+      }
+      if (!state.settings.seeded_v4) {
+        await call('setting', { key: 'seeded_v4', value: true });
+      }
+      return seededAny;
+    }
+
+    $('seed-missing').onclick = () =>
+      run(async () => {
+        const changed = await seedMissingCollections();
+        await refresh();
+        say(changed ? 'Empty sections populated with site defaults' : 'All sections already contain data');
+      });
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-seed]');
+      if (!btn) return;
+      const col = btn.dataset.seed;
+      if (!SEEDABLE_COLLECTIONS[col]) return;
+      if (!confirm(`Replace all items in "${col}" with the original portfolio defaults?`)) return;
+      run(async () => {
+        await call('seed_collection', { c: col, docs: SEEDABLE_COLLECTIONS[col], replace: true });
+        await refresh();
+      }, `Restored default ${col}`);
+    });
+
+    /* ---------- Master Refresh & Render ---------- */
+    async function refresh() {
+      const data = await call('admin_bootstrap');
+      state = { ...state, ...data };
+      if (!state.settings.seeded_v4) {
+        await seedMissingCollections();
+        const freshData = await call('admin_bootstrap');
+        state = { ...state, ...freshData };
+      }
+      renderCounts();
+      renderOverview();
+      renderInbox();
+      fillHeroForm();
+      fillAboutForm();
+      fillContactGlobalForm();
+      drawStats();
+      drawEducation();
+      drawSkills();
+      drawTraining();
+      drawExperience();
+      drawAchievements();
+      drawResearch();
+      drawDocs();
+      drawPhotosDropdowns();
+      drawPhotos();
+      drawTrips();
+      drawSections();
+      drawContent();
+      drawPages();
+      drawContacts();
+      drawNav();
+    }
+
+    function renderCounts() {
+      const unread = (state.inquiries || []).filter(i => !i.read).length;
+      const inb = $('cnt-inbox');
+      inb.textContent = unread || state.inquiries.length;
+      inb.classList.toggle('unread', unread > 0);
+      $('cnt-stats').textContent = state.stats.length;
+      $('cnt-education').textContent = state.education.length;
+      $('cnt-skills').textContent = state.skills.length;
+      $('cnt-training').textContent = state.training.length;
+      $('cnt-experience').textContent = state.experience.length;
+      $('cnt-achievements').textContent = state.achievements.length;
+      $('cnt-research').textContent = state.research.length + state.documents.length;
+      $('cnt-photos').textContent = state.media.length;
+      $('cnt-trips').textContent = state.travels.length;
+    }
+
+    function renderOverview() {
+      const unread = (state.inquiries || []).filter(i => !i.read).length;
+      const kpis = [
+        { label: 'Technical Skills', num: state.skills.length, icon: 'fa-solid fa-compass-drafting', tab: 'skills' },
+        { label: 'Education & Trainings', num: state.education.length + state.training.length, icon: 'fa-solid fa-graduation-cap', tab: 'education' },
+        { label: 'Experience & Honors', num: state.experience.length + state.achievements.length, icon: 'fa-solid fa-trophy', tab: 'experience' },
+        { label: 'Research & PDFs', num: state.research.length + state.documents.length, icon: 'fa-solid fa-flask', tab: 'research' },
+        { label: 'Photos & Certificates', num: state.media.length, icon: 'fa-solid fa-images', tab: 'photos' },
+        { label: 'Impact Counters', num: state.stats.length, icon: 'fa-solid fa-chart-simple', tab: 'stats' },
+        { label: 'Travel Stories', num: state.travels.length, icon: 'fa-solid fa-earth-asia', tab: 'trips' },
+        { label: unread ? `Unread Messages (${unread})` : 'Inbox Messages', num: state.inquiries.length, icon: 'fa-solid fa-inbox', tab: 'inbox' }
+      ];
+      $('overview-kpis').innerHTML = kpis
+        .map(k => `<div class="kpi" data-goto="${k.tab}"><div class="kpi-top"><span>${esc(k.label)}</span><i class="${k.icon}"></i></div><div class="kpi-num">${k.num}</div></div>`)
+        .join('');
+
+      const cap = state.capabilities || {};
+      $('sys-status').innerHTML = `
+        <div class="row"><span class="grow"><strong>MongoDB Atlas Database</strong><small>Connected &amp; serving live portfolio API</small></span><span class="tag-pill ok">Online</span></div>
+        <div class="row"><span class="grow"><strong>Cloudinary Media CDN</strong><small>Direct browser-compressed image &amp; PDF uploads</small></span><span class="tag-pill ${cap.cloudinary ? 'ok' : 'gold'}">${cap.cloudinary ? 'Configured' : 'URL Mode'}</span></div>
+        <div class="row"><span class="grow"><strong>Email Password Recovery</strong><small>Resend API email reset link</small></span><span class="tag-pill ${cap.email_reset ? 'ok' : ''}">${cap.email_reset ? 'Active' : 'Optional'}</span></div>
+      `;
+    }
+
+    /* ---------- Inbox ---------- */
+    function renderInbox() {
+      const box = fresh('inbox-list');
+      const rows = state.inquiries || [];
+      if (!rows.length) {
+        box.innerHTML = '<p class="hint">No visitor inquiries yet. Messages sent from contact.html will appear here.</p>';
+        return;
+      }
+      box.innerHTML = rows
+        .map(m => {
+          const dt = m.created_at ? new Date(m.created_at).toLocaleString() : '';
+          const mailHref = m.email ? `mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent('Re: ' + (m.topic || 'Your inquiry'))}` : '';
+          return `<div class="msg-card ${m.read ? '' : 'unread'}">
+            <div class="msg-head">
+              <div><strong>${esc(m.name)}</strong> ${m.email ? `<small>&lt;${esc(m.email)}&gt;</small>` : ''} <span class="tag-pill">${esc(m.topic || 'Inquiry')}</span></div>
+              <small style="color:var(--mute)">${esc(dt)}</small>
+            </div>
+            <div class="msg-body">${esc(m.message)}</div>
+            <div class="btn-bar" style="margin-top:8px">
+              <button type="button" class="btn sm" data-mread="${m.id}" data-val="${m.read ? '0' : '1'}">${m.read ? 'Mark Unread' : 'Mark Read ✓'}</button>
+              ${mailHref ? `<a class="btn sm" href="${esc(mailHref)}"><i class="fa-regular fa-paper-plane"></i> Reply via Email</a>` : ''}
+              <button type="button" class="btn sm bad" data-mdel="${m.id}">Delete</button>
+            </div>
+          </div>`;
+        })
+        .join('');
+
+      box.addEventListener('click', e => {
+        const rb = e.target.closest('[data-mread]');
+        if (rb) {
+          run(async () => {
+            await call('update', { c: 'inquiries', id: rb.dataset.mread, set: { read: rb.dataset.val === '1' } });
+            await refresh();
+          }, 'Updated');
+        }
+        const db = e.target.closest('[data-mdel]');
+        if (db && confirm('Delete this inquiry?')) {
+          run(async () => {
+            await call('delete', { c: 'inquiries', id: db.dataset.mdel });
+            await refresh();
+          }, 'Inquiry deleted');
+        }
+      });
+    }
+    $('refresh-inbox').onclick = () => run(refresh, 'Inbox refreshed');
+
+    /* ---------- Hero & Brand ---------- */
+    function fillHeroForm() {
+      const p = getProfile();
+      $('p-brand').value = p.brand_name || '';
+      $('p-brand-tag').value = p.brand_tag || '';
+      $('p-status').value = p.status_text || '';
+      $('p-eyebrow').value = p.eyebrow || '';
+      $('p-fname').value = p.first_name || '';
+      $('p-hname').value = p.highlight_name || '';
+      $('p-roles').value = (p.roles || []).join('\n');
+      $('p-lede').value = p.lede || '';
+      $('p-profile-img').value = p.profile_image || '';
+      $('prev-profile-img').src = thumb(p.profile_image || 'assets/photos/profile.jpg', 300);
+      $('p-herobg-img').value = p.hero_bg_image || '';
+      $('prev-herobg-img').src = thumb(p.hero_bg_image || 'assets/photos/hero.jpg', 300);
+      $('p-cap-l').value = p.hero_cap_left || '';
+      $('p-cap-r').value = p.hero_cap_right || '';
+      $('p-b1-icon').value = p.badge1_icon || '';
+      $('p-b1-title').value = p.badge1_title || '';
+      $('p-b1-sub').value = p.badge1_sub || '';
+      $('p-b2-icon').value = p.badge2_icon || '';
+      $('p-b2-title').value = p.badge2_title || '';
+      $('p-b2-sub').value = p.badge2_sub || '';
+    }
+
+    $('p-profile-img').oninput = () => { if ($('p-profile-img').value) $('prev-profile-img').src = thumb($('p-profile-img').value, 300); };
+    $('p-herobg-img').oninput = () => { if ($('p-herobg-img').value) $('prev-herobg-img').src = thumb($('p-herobg-img').value, 300); };
+
+    $('save-hero').onclick = () =>
+      run(async () => {
+        const p = getProfile();
+        let profile_image = $('p-profile-img').value.trim() || p.profile_image;
+        let hero_bg_image = $('p-herobg-img').value.trim() || p.hero_bg_image;
+        if ($('file-profile-img').files[0]) {
+          say('Uploading portrait…');
+          const f = await compress($('file-profile-img').files[0], 1600);
+          profile_image = (await upload(f, 'profile')).url;
+          $('file-profile-img').value = '';
+        }
+        if ($('file-herobg-img').files[0]) {
+          say('Uploading hero background…');
+          const f = await compress($('file-herobg-img').files[0], 2000);
+          hero_bg_image = (await upload(f, 'hero')).url;
+          $('file-herobg-img').value = '';
+        }
+        const next = {
+          ...p,
+          brand_name: $('p-brand').value.trim(),
+          brand_tag: $('p-brand-tag').value.trim(),
+          status_text: $('p-status').value.trim(),
+          eyebrow: $('p-eyebrow').value.trim(),
+          first_name: $('p-fname').value.trim(),
+          highlight_name: $('p-hname').value.trim(),
+          roles: $('p-roles').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean),
+          lede: $('p-lede').value.trim(),
+          profile_image,
+          profile_image_custom: true,
+          hero_bg_image,
+          hero_cap_left: $('p-cap-l').value.trim(),
+          hero_cap_right: $('p-cap-r').value.trim(),
+          badge1_icon: $('p-b1-icon').value.trim(),
+          badge1_title: $('p-b1-title').value.trim(),
+          badge1_sub: $('p-b1-sub').value.trim(),
+          badge2_icon: $('p-b2-icon').value.trim(),
+          badge2_title: $('p-b2-title').value.trim(),
+          badge2_sub: $('p-b2-sub').value.trim()
+        };
+        await call('setting', { key: 'profile', value: next });
+        const idxContent = (state.content || []).find(x => x.page === 'index');
+        if (idxContent && idxContent.image && !idxContent.headline && !idxContent.body) {
+          await call('update', { c: 'content', id: idxContent.id, set: { ...idxContent, image: profile_image } });
+        }
+        await refresh();
+      }, 'Hero & Brand saved');
+
+    $('reset-hero').onclick = () => {
+      if (!confirm('Load original Hero text & badges into the form? (Click Save afterward to publish)')) return;
+      state.settings.profile = { ...getProfile(), ...DEFAULT_PROFILE };
+      fillHeroForm();
+      say('Default Hero values loaded into form');
+    };
+
+    /* ---------- About & Bento ---------- */
+    function fillAboutForm() {
+      const p = getProfile();
+      $('p-about-img').value = p.about_image || '';
+      $('prev-about-img').src = thumb(p.about_image || 'assets/photos/formal.jpg', 300);
+      $('p-about-paras').value = (p.about_paragraphs || []).join('\n\n');
+      $('p-bento-intro').value = p.bento_intro || '';
+
+      $('box-about-meta').innerHTML = (p.about_meta || DEFAULT_PROFILE.about_meta)
+        .map(m => `<div class="mini-row"><input data-k="label" value="${esc(m.label)}" placeholder="Label"/><input data-k="value" value="${esc(m.value)}" placeholder="Value"/></div>`)
+        .join('');
+
+      $('box-about-hl').innerHTML = (p.about_highlights || DEFAULT_PROFILE.about_highlights)
+        .map(h => `<div class="mini-row"><input data-k="icon" value="${esc(h.icon)}" placeholder="Icon"/><input data-k="title" value="${esc(h.title)}" placeholder="Title"/><input data-k="sub" value="${esc(h.sub)}" placeholder="Subtitle"/></div>`)
+        .join('');
+
+      $('box-pillars').innerHTML = (p.pillars || DEFAULT_PROFILE.pillars)
+        .map(pl => `<div class="mini-row"><input data-k="icon" value="${esc(pl.icon)}" placeholder="Icon"/><input data-k="title" value="${esc(pl.title)}" placeholder="Pillar"/><input data-k="sub" value="${esc(pl.sub)}" placeholder="Description"/></div>`)
+        .join('');
+
+      $('box-digcomp').innerHTML = (p.digcomp || DEFAULT_PROFILE.digcomp)
+        .map(c => `<div class="mini-row"><input data-k="label" value="${esc(c.label)}" placeholder="Competence"/><input data-k="level" value="${esc(c.level)}" placeholder="6 / 6 Advanced"/><input data-k="pct" type="number" value="${esc(c.pct)}" placeholder="100"/></div>`)
+        .join('');
+
+      $('box-langs').innerHTML = (p.languages || DEFAULT_PROFILE.languages)
+        .map(l => `<div class="mini-row"><input data-k="name" value="${esc(l.name)}" placeholder="Language"/><input data-k="level" value="${esc(l.level)}" placeholder="Level"/><input data-k="desc" value="${esc(l.desc)}" placeholder="Details"/></div>`)
+        .join('');
+
+      $('box-rthemes').innerHTML = (p.research_themes || DEFAULT_PROFILE.research_themes)
+        .map(rt => `<div class="mini-row"><input data-k="badge" value="${esc(rt.badge)}" placeholder="Badge"/><input data-k="title" value="${esc(rt.title)}" placeholder="Theme Title"/><input data-k="desc" value="${esc(rt.desc)}" placeholder="Description"/></div>`)
+        .join('');
+    }
+
+    const readMiniRows = id =>
+      [...$(id).querySelectorAll('.mini-row')].map(row => {
+        const obj = {};
+        row.querySelectorAll('[data-k]').forEach(i => (obj[i.dataset.k] = i.type === 'number' ? Number(i.value) : i.value.trim()));
+        return obj;
+      });
+
+    $('save-about').onclick = () =>
+      run(async () => {
+        const p = getProfile();
+        let about_image = $('p-about-img').value.trim() || p.about_image;
+        if ($('file-about-img').files[0]) {
+          say('Uploading About photo…');
+          const f = await compress($('file-about-img').files[0], 1600);
+          about_image = (await upload(f, 'about')).url;
+          $('file-about-img').value = '';
+        }
+        const next = {
+          ...p,
+          about_image,
+          about_paragraphs: $('p-about-paras').value.split(/\n\s*\n/).map(s => s.trim()).filter(Boolean),
+          bento_intro: $('p-bento-intro').value.trim(),
+          about_meta: readMiniRows('box-about-meta'),
+          about_highlights: readMiniRows('box-about-hl'),
+          pillars: readMiniRows('box-pillars'),
+          digcomp: readMiniRows('box-digcomp'),
+          languages: readMiniRows('box-langs')
+        };
+        await call('setting', { key: 'profile', value: next });
+        await refresh();
+      }, 'About & Bento saved');
+
+    $('save-rthemes').onclick = () =>
+      run(async () => {
+        const next = { ...getProfile(), research_themes: readMiniRows('box-rthemes') };
+        await call('setting', { key: 'profile', value: next });
+        await refresh();
+      }, 'Research themes saved');
+
+    /* ---------- Global Socials, CTA & Footer ---------- */
+    function fillContactGlobalForm() {
+      const p = getProfile();
+      $('p-email').value = p.email || '';
+      $('p-phone').value = p.phone || '';
+      $('p-whatsapp').value = p.whatsapp || '';
+      $('p-linkedin').value = p.linkedin || '';
+      $('p-facebook').value = p.facebook || '';
+      $('p-instagram').value = p.instagram || '';
+      $('p-twitter').value = p.twitter || '';
+      $('p-website').value = p.website || '';
+      $('p-cta-eye').value = p.cta_eyebrow || '';
+      $('p-cta-title').value = p.cta_title || '';
+      $('p-cta-body').value = p.cta_body || '';
+      $('p-fname-foot').value = p.footer_name || '';
+      $('p-foot-bio').value = p.footer_bio || '';
+      $('p-foot-tag').value = p.footer_tagline || '';
+      $('p-foot-copy').value = p.footer_copy || '';
+    }
+
+    $('save-contact-global').onclick = () =>
+      run(async () => {
+        const next = {
+          ...getProfile(),
+          email: $('p-email').value.trim(),
+          phone: $('p-phone').value.trim(),
+          whatsapp: cleanUrl($('p-whatsapp').value),
+          linkedin: cleanUrl($('p-linkedin').value),
+          facebook: cleanUrl($('p-facebook').value),
+          instagram: cleanUrl($('p-instagram').value),
+          twitter: cleanUrl($('p-twitter').value),
+          website: cleanUrl($('p-website').value),
+          cta_eyebrow: $('p-cta-eye').value.trim(),
+          cta_title: $('p-cta-title').value.trim(),
+          cta_body: $('p-cta-body').value.trim(),
+          footer_name: $('p-fname-foot').value.trim(),
+          footer_bio: $('p-foot-bio').value.trim(),
+          footer_tagline: $('p-foot-tag').value.trim(),
+          footer_copy: $('p-foot-copy').value.trim()
+        };
+        await call('setting', { key: 'profile', value: next });
+        await refresh();
+      }, 'Global socials, CTA & footer saved');
+
+    /* ---------- Stats CRUD ---------- */
+    function drawStats() {
+      const box = fresh('list-stats');
+      box.innerHTML = state.stats
+        .map(s => `<div class="row" data-id="${s.id}">${handle}${arrows}<i class="${esc(s.icon || 'fa-solid fa-star')}" style="color:var(--acc-2);width:22px;text-align:center"></i><span class="grow"><strong>${esc(s.target)}${esc(s.suffix || '')} — ${esc(s.label)}</strong><small>${esc(s.icon || '')}</small></span><button type="button" class="btn sm" data-ed="${s.id}">Edit</button>${delBtn(s.id)}</div>`)
+        .join('') || '<p class="hint">No stat counters yet.</p>';
+      sortable(box, saveOrder('stats'));
+      bindDelete(box, 'stats');
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-ed]');
+        if (!b) return;
+        const s = state.stats.find(x => x.id === b.dataset.ed);
+        if (!s) return;
+        editId.stats = s.id;
+        $('st-num').value = s.target ?? 0;
+        $('st-suf').value = s.suffix ?? '';
+        $('st-lbl').value = s.label || '';
+        $('st-ico').value = s.icon || '';
+        $('stat-save').textContent = 'Update Stat Counter';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearStat = () => { editId.stats = null; ['st-num', 'st-suf', 'st-lbl', 'st-ico'].forEach(i => ($(i).value = '')); $('stat-save').textContent = 'Save Stat Counter'; };
+    $('stat-clear').onclick = clearStat;
+    $('stat-save').onclick = () =>
+      run(async () => {
+        const doc = { target: Number($('st-num').value) || 0, suffix: $('st-suf').value.trim(), label: $('st-lbl').value.trim(), icon: $('st-ico').value.trim() || 'fa-solid fa-star' };
+        if (!doc.label) throw new Error('Enter a stat label');
+        editId.stats ? await call('update', { c: 'stats', id: editId.stats, set: doc }) : await call('insert', { c: 'stats', doc });
+        clearStat();
+        await refresh();
+      }, 'Stat saved');
+
+    /* ---------- Education CRUD ---------- */
+    function drawEducation() {
+      const box = fresh('list-education');
+      box.innerHTML = state.education
+        .map(e => `<div class="row" data-id="${e.id}">${handle}${arrows}<span class="grow"><strong>${esc(e.title)}</strong><small>${esc(e.institution)} · ${esc(e.dates)}</small></span>${e.featured ? '<span class="tag-pill gold">Featured</span>' : ''}<button type="button" class="btn sm" data-ed="${e.id}">Edit</button>${delBtn(e.id)}</div>`)
+        .join('') || '<p class="hint">No education entries yet.</p>';
+      sortable(box, saveOrder('education'));
+      bindDelete(box, 'education');
+      box.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ed]');
+        if (!b) return;
+        const x = state.education.find(r => r.id === b.dataset.ed);
+        if (!x) return;
+        editId.education = x.id;
+        $('ed-title').value = x.title || '';
+        $('ed-inst').value = x.institution || '';
+        $('ed-dates').value = x.dates || '';
+        $('ed-loc').value = x.location || '';
+        $('ed-badge').value = x.badge || '';
+        $('ed-tags').value = Array.isArray(x.tags) ? x.tags.join(', ') : x.tags || '';
+        $('ed-desc').value = x.description || '';
+        $('ed-feat').checked = !!x.featured;
+        $('edu-save').textContent = 'Update Education Entry';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearEdu = () => { editId.education = null; ['ed-title', 'ed-inst', 'ed-dates', 'ed-loc', 'ed-badge', 'ed-tags', 'ed-desc'].forEach(i => ($(i).value = '')); $('ed-feat').checked = false; $('edu-save').textContent = 'Save Education Entry'; };
+    $('edu-clear').onclick = clearEdu;
+    $('edu-save').onclick = () =>
+      run(async () => {
+        const doc = {
+          title: $('ed-title').value.trim(),
+          institution: $('ed-inst').value.trim(),
+          dates: $('ed-dates').value.trim(),
+          location: $('ed-loc').value.trim(),
+          badge: $('ed-badge').value.trim(),
+          tags: $('ed-tags').value.split(',').map(s => s.trim()).filter(Boolean),
+          description: $('ed-desc').value.trim(),
+          featured: $('ed-feat').checked
+        };
+        if (!doc.title) throw new Error('Degree title is required');
+        editId.education ? await call('update', { c: 'education', id: editId.education, set: doc }) : await call('insert', { c: 'education', doc });
+        clearEdu();
+        await refresh();
+      }, 'Education saved');
+
+    /* ---------- Skills CRUD ---------- */
+    function drawSkills() {
+      const box = fresh('list-skills');
+      box.innerHTML = state.skills
+        .map(s => `<div class="row" data-id="${s.id}">${handle}${arrows}<i class="${esc(s.icon || 'fa-solid fa-cube')}" style="color:var(--acc-2);width:22px;text-align:center"></i><span class="grow"><strong>${esc(s.title)}</strong><small>${esc(s.badge || '')} — ${esc(s.description || '')}</small></span>${s.show_on_home !== false ? '<span class="tag-pill">Home</span>' : ''}<button type="button" class="btn sm" data-ed="${s.id}">Edit</button>${delBtn(s.id)}</div>`)
+        .join('') || '<p class="hint">No skills yet.</p>';
+      sortable(box, saveOrder('skills'));
+      bindDelete(box, 'skills');
+      box.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ed]');
+        if (!b) return;
+        const x = state.skills.find(r => r.id === b.dataset.ed);
+        if (!x) return;
+        editId.skills = x.id;
+        $('sk-title').value = x.title || '';
+        $('sk-badge').value = x.badge || '';
+        $('sk-cat').value = x.category || 'engineering';
+        $('sk-ico').value = x.icon || '';
+        $('sk-desc').value = x.description || '';
+        $('sk-home').checked = x.show_on_home !== false;
+        $('sk-save').textContent = 'Update Skill';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearSk = () => { editId.skills = null; ['sk-title', 'sk-badge', 'sk-ico', 'sk-desc'].forEach(i => ($(i).value = '')); $('sk-cat').value = 'engineering'; $('sk-home').checked = true; $('sk-save').textContent = 'Save Skill'; };
+    $('sk-clear').onclick = clearSk;
+    $('sk-save').onclick = () =>
+      run(async () => {
+        const doc = {
+          title: $('sk-title').value.trim(),
+          badge: $('sk-badge').value.trim(),
+          category: $('sk-cat').value,
+          icon: $('sk-ico').value.trim() || 'fa-solid fa-cube',
+          description: $('sk-desc').value.trim(),
+          show_on_home: $('sk-home').checked
+        };
+        if (!doc.title) throw new Error('Skill name is required');
+        editId.skills ? await call('update', { c: 'skills', id: editId.skills, set: doc }) : await call('insert', { c: 'skills', doc });
+        clearSk();
+        await refresh();
+      }, 'Skill saved');
+
+    /* ---------- Training CRUD ---------- */
+    function drawTraining() {
+      const box = fresh('list-training');
+      box.innerHTML = state.training
+        .map(t => `<div class="row" data-id="${t.id}">${handle}${arrows}<span class="grow"><strong>${esc(t.title)}</strong><small>${esc(t.organization)} · ${esc(t.dates)}</small></span>${t.featured ? '<span class="tag-pill gold">Featured</span>' : ''}<button type="button" class="btn sm" data-ed="${t.id}">Edit</button>${delBtn(t.id)}</div>`)
+        .join('') || '<p class="hint">No trainings yet.</p>';
+      sortable(box, saveOrder('training'));
+      bindDelete(box, 'training');
+      box.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ed]');
+        if (!b) return;
+        const x = state.training.find(r => r.id === b.dataset.ed);
+        if (!x) return;
+        editId.training = x.id;
+        $('tr-title').value = x.title || '';
+        $('tr-org').value = x.organization || '';
+        $('tr-dates').value = x.dates || '';
+        $('tr-loc').value = x.location || '';
+        $('tr-badge').value = x.badge || '';
+        $('tr-cat').value = x.category || 'technical';
+        $('tr-tags').value = Array.isArray(x.tags) ? x.tags.join(', ') : x.tags || '';
+        $('tr-desc').value = x.description || '';
+        $('tr-feat').checked = !!x.featured;
+        $('tr-save').textContent = 'Update Training';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearTr = () => { editId.training = null; ['tr-title', 'tr-org', 'tr-dates', 'tr-loc', 'tr-badge', 'tr-tags', 'tr-desc'].forEach(i => ($(i).value = '')); $('tr-cat').value = 'technical'; $('tr-feat').checked = false; $('tr-save').textContent = 'Save Training'; };
+    $('tr-clear').onclick = clearTr;
+    $('tr-save').onclick = () =>
+      run(async () => {
+        const doc = {
+          title: $('tr-title').value.trim(),
+          organization: $('tr-org').value.trim(),
+          dates: $('tr-dates').value.trim(),
+          location: $('tr-loc').value.trim(),
+          badge: $('tr-badge').value.trim(),
+          category: $('tr-cat').value,
+          tags: $('tr-tags').value.split(',').map(s => s.trim()).filter(Boolean),
+          description: $('tr-desc').value.trim(),
+          featured: $('tr-feat').checked
+        };
+        if (!doc.title) throw new Error('Program title is required');
+        editId.training ? await call('update', { c: 'training', id: editId.training, set: doc }) : await call('insert', { c: 'training', doc });
+        clearTr();
+        await refresh();
+      }, 'Training saved');
+
+    /* ---------- Experience CRUD ---------- */
+    function drawExperience() {
+      const box = fresh('list-experience');
+      box.innerHTML = state.experience
+        .map(x => `<div class="row" data-id="${x.id}">${handle}${arrows}<span class="grow"><strong>${esc(x.title)}</strong><small>${esc(x.organization)} · ${esc(x.dates)}</small></span>${x.show_on_home ? '<span class="tag-pill">Home</span>' : ''}${x.featured ? '<span class="tag-pill gold">Featured</span>' : ''}<button type="button" class="btn sm" data-ed="${x.id}">Edit</button>${delBtn(x.id)}</div>`)
+        .join('') || '<p class="hint">No experience entries yet.</p>';
+      sortable(box, saveOrder('experience'));
+      bindDelete(box, 'experience');
+      box.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ed]');
+        if (!b) return;
+        const x = state.experience.find(r => r.id === b.dataset.ed);
+        if (!x) return;
+        editId.experience = x.id;
+        $('ex-title').value = x.title || '';
+        $('ex-org').value = x.organization || '';
+        $('ex-dates').value = x.dates || '';
+        $('ex-loc').value = x.location || '';
+        $('ex-cat').value = x.category || 'leadership';
+        $('ex-tags').value = Array.isArray(x.tags) ? x.tags.join(', ') : x.tags || '';
+        $('ex-desc').value = x.description || '';
+        $('ex-feat').checked = !!x.featured;
+        $('ex-home').checked = !!x.show_on_home;
+        $('ex-save').textContent = 'Update Experience';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearEx = () => { editId.experience = null; ['ex-title', 'ex-org', 'ex-dates', 'ex-loc', 'ex-tags', 'ex-desc'].forEach(i => ($(i).value = '')); $('ex-cat').value = 'leadership'; $('ex-feat').checked = false; $('ex-home').checked = false; $('ex-save').textContent = 'Save Experience'; };
+    $('ex-clear').onclick = clearEx;
+    $('ex-save').onclick = () =>
+      run(async () => {
+        const doc = {
+          title: $('ex-title').value.trim(),
+          organization: $('ex-org').value.trim(),
+          dates: $('ex-dates').value.trim(),
+          location: $('ex-loc').value.trim(),
+          category: $('ex-cat').value,
+          tags: $('ex-tags').value.split(',').map(s => s.trim()).filter(Boolean),
+          description: $('ex-desc').value.trim(),
+          featured: $('ex-feat').checked,
+          show_on_home: $('ex-home').checked
+        };
+        if (!doc.title) throw new Error('Role title is required');
+        editId.experience ? await call('update', { c: 'experience', id: editId.experience, set: doc }) : await call('insert', { c: 'experience', doc });
+        clearEx();
+        await refresh();
+      }, 'Experience saved');
+
+    /* ---------- Achievements CRUD ---------- */
+    function drawAchievements() {
+      const box = fresh('list-achievements');
+      box.innerHTML = state.achievements
+        .map(a => `<div class="row" data-id="${a.id}">${handle}${arrows}<i class="${esc(a.icon || 'fa-solid fa-trophy')}" style="color:var(--warn);width:22px;text-align:center"></i><span class="grow"><strong>${esc(a.title)}</strong><small>${esc(a.mark)} — ${esc(a.description)}</small></span>${a.show_on_home !== false ? '<span class="tag-pill">Home</span>' : ''}<button type="button" class="btn sm" data-ed="${a.id}">Edit</button>${delBtn(a.id)}</div>`)
+        .join('') || '<p class="hint">No achievements yet.</p>';
+      sortable(box, saveOrder('achievements'));
+      bindDelete(box, 'achievements');
+      box.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ed]');
+        if (!b) return;
+        const x = state.achievements.find(r => r.id === b.dataset.ed);
+        if (!x) return;
+        editId.achievements = x.id;
+        $('ac-title').value = x.title || '';
+        $('ac-mark').value = x.mark || '';
+        $('ac-ico').value = x.icon || '';
+        $('ac-desc').value = x.description || '';
+        $('ac-home').checked = x.show_on_home !== false;
+        $('ac-save').textContent = 'Update Achievement';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearAc = () => { editId.achievements = null; ['ac-title', 'ac-mark', 'ac-ico', 'ac-desc'].forEach(i => ($(i).value = '')); $('ac-home').checked = true; $('ac-save').textContent = 'Save Achievement'; };
+    $('ac-clear').onclick = clearAc;
+    $('ac-save').onclick = () =>
+      run(async () => {
+        const doc = {
+          title: $('ac-title').value.trim(),
+          mark: $('ac-mark').value.trim() || 'Recognition',
+          icon: $('ac-ico').value.trim() || 'fa-solid fa-trophy',
+          description: $('ac-desc').value.trim(),
+          show_on_home: $('ac-home').checked
+        };
+        if (!doc.title) throw new Error('Title is required');
+        editId.achievements ? await call('update', { c: 'achievements', id: editId.achievements, set: doc }) : await call('insert', { c: 'achievements', doc });
+        clearAc();
+        await refresh();
+      }, 'Achievement saved');
+
+    /* ---------- Contact Cards CRUD ---------- */
+    function drawContacts() {
+      const box = fresh('list-contacts');
+      box.innerHTML = state.contacts
+        .map(c => `<div class="row" data-id="${c.id}">${handle}${arrows}<i class="${esc(c.icon || 'fa-solid fa-link')}" style="color:var(--acc-2);width:22px;text-align:center"></i><span class="grow"><strong>${esc(c.label)}</strong><small>${esc(c.display)} (${esc(c.href)})</small></span><button type="button" class="btn sm" data-ed="${c.id}">Edit</button>${delBtn(c.id)}</div>`)
+        .join('') || '<p class="hint">No contact cards yet.</p>';
+      sortable(box, saveOrder('contacts'));
+      bindDelete(box, 'contacts');
+      box.addEventListener('click', ev => {
+        const b = ev.target.closest('[data-ed]');
+        if (!b) return;
+        const x = state.contacts.find(r => r.id === b.dataset.ed);
+        if (!x) return;
+        editId.contacts = x.id;
+        $('ct-lbl').value = x.label || '';
+        $('ct-disp').value = x.display || '';
+        $('ct-href').value = x.href || '';
+        $('ct-ico').value = x.icon || '';
+        $('ct-copy').value = x.copy_value || '';
+        $('ct-save').textContent = 'Update Contact Card';
+        $('ct-lbl').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    }
+    const clearCt = () => { editId.contacts = null; ['ct-lbl', 'ct-disp', 'ct-href', 'ct-ico', 'ct-copy'].forEach(i => ($(i).value = '')); $('ct-save').textContent = 'Save Contact Card'; };
+    $('ct-clear').onclick = clearCt;
+    $('ct-save').onclick = () =>
+      run(async () => {
+        const doc = {
+          label: $('ct-lbl').value.trim(),
+          display: $('ct-disp').value.trim(),
+          href: cleanUrl($('ct-href').value),
+          icon: $('ct-ico').value.trim() || 'fa-solid fa-link',
+          copy_value: $('ct-copy').value.trim()
+        };
+        if (!doc.label || !doc.href) throw new Error('Label and target link are required');
+        editId.contacts ? await call('update', { c: 'contacts', id: editId.contacts, set: doc }) : await call('insert', { c: 'contacts', doc });
+        clearCt();
+        await refresh();
+      }, 'Contact card saved');
+
+    /* ---------- Research & Documents ---------- */
+    function drawResearch() {
+      const box = fresh('rlist');
+      box.innerHTML = state.research
+        .map(r => `<div class="row" data-id="${r.id}">${handle}${arrows}<span class="grow"><strong>${esc(r.title)}</strong><small>${esc(r.type || 'Research')}</small></span>${r.pdf_url ? '<span class="tag-pill">PDF</span>' : ''}${r.website ? '<span class="tag-pill">DOI/Web</span>' : ''}<button type="button" class="btn sm" data-redit="${r.id}">Edit</button>${delBtn(r.id)}</div>`)
+        .join('') || '<p class="hint">No research papers added yet.</p>';
+      sortable(box, saveOrder('research'));
+      bindDelete(box, 'research');
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-redit]');
+        if (!b) return;
+        const r = state.research.find(x => x.id === b.dataset.redit);
+        if (!r) return;
+        editId.research = r.id;
+        $('rt').value = r.title || '';
+        $('rdesc').value = r.description || '';
+        const known = ['Review Paper', 'Research Article', 'Conference Paper', 'Case Study', 'Technical Report', 'Book Chapter', 'Working Paper', 'Other'];
+        const custom = !!r.type && !known.includes(r.type);
+        $('rtype').value = custom ? 'Other' : r.type || 'Review Paper';
+        $('rtypeCustom').value = custom ? r.type : '';
+        $('rtypeCustomWrap').hidden = !custom;
+        $('rwebsite').value = r.website || '';
+        $('rsave').textContent = 'Update Research Paper';
+        $('rstatus').textContent = r.pdf_url ? 'Existing PDF kept unless a new PDF is chosen.' : '';
+      });
+    }
+    const clearResearch = () => { editId.research = null; ['rt', 'rdesc', 'rpdf', 'rwebsite', 'rtypeCustom'].forEach(i => ($(i).value = '')); $('rtype').value = 'Review Paper'; $('rtypeCustomWrap').hidden = true; $('rsave').textContent = 'Save Research Paper'; $('rstatus').textContent = ''; };
+    $('rtype').onchange = () => { $('rtypeCustomWrap').hidden = $('rtype').value !== 'Other'; };
+    $('rcancel').onclick = clearResearch;
+    $('rsave').onclick = () =>
+      run(async () => {
+        const title = $('rt').value.trim();
+        const description = $('rdesc').value.trim();
+        const type = $('rtype').value === 'Other' ? $('rtypeCustom').value.trim() : $('rtype').value;
+        const website = cleanUrl($('rwebsite').value);
+        if (!title || !type) throw new Error('Enter a title and paper type');
+        const old = state.research.find(x => x.id === editId.research) || {};
+        const doc = { title, description, type, website, ...(old.pdf_url ? { pdf_url: old.pdf_url, pdf_public_id: old.pdf_public_id, pdf_rtype: 'raw' } : {}) };
+        if ($('rpdf').files[0]) {
+          say('Uploading research PDF…');
+          Object.assign(doc, await uploadPdf($('rpdf').files[0]));
+        }
+        editId.research ? await call('update', { c: 'research', id: editId.research, set: doc }) : await call('insert', { c: 'research', doc });
+        clearResearch();
+        await refresh();
+      }, 'Research paper saved');
+
+    function bindInlineEdit(box, table, getRows, fields) {
+      box.addEventListener('click', e => {
+        const eb = e.target.closest('[data-edit]');
+        const sb = e.target.closest('[data-save]');
+        if (eb) {
+          const row = eb.closest('.row');
+          const old = row.querySelector('.edit');
+          if (old) return old.remove();
+          const r = getRows().find(x => x.id === eb.dataset.edit) || {};
+          const div = document.createElement('div');
+          div.className = 'edit';
+          div.innerHTML =
+            fields
+              .map(f =>
+                f.options
+                  ? `<select data-f="${f.k}">${f.options.map(o => `<option ${o === r[f.k] ? 'selected' : ''}>${o}</option>`).join('')}</select>`
+                  : `<input data-f="${f.k}" placeholder="${f.ph}" value="${esc(r[f.k] || '')}"/>`
+              )
+              .join('') + `<button type="button" class="btn sm" data-save="${eb.dataset.edit}">Save</button>`;
+          row.appendChild(div);
+        }
+        if (sb) {
+          const set = {};
+          sb.closest('.edit').querySelectorAll('[data-f]').forEach(i => (set[i.dataset.f] = i.value));
+          run(async () => {
+            if ('link' in set) set.link = cleanUrl(set.link);
+            await call('update', { c: table, id: sb.dataset.save, set });
+            await refresh();
+          }, 'Saved');
+        }
+      });
+    }
+
+    function drawDocs() {
+      const nb = fresh('dlist');
+      nb.innerHTML = state.documents
+        .map(r => `<div class="row" data-id="${r.id}">${handle}${arrows}<span class="grow"><strong>${esc(r.title)}</strong><small>Category: ${esc(r.category)}</small></span><button type="button" class="btn sm" data-edit="${r.id}">Edit</button>${delBtn(r.id)}</div>`)
+        .join('') || '<p class="hint">Using built-in Md_Sarwar_Mahamud_CV.pdf until you upload a new CV here.</p>';
+      sortable(nb, saveOrder('documents'));
+      bindDelete(nb, 'documents');
+      bindInlineEdit(nb, 'documents', () => state.documents, [{ k: 'title', ph: 'Title' }, { k: 'category', ph: 'Type', options: ['cv', 'paper', 'other'] }, { k: 'link', ph: 'Website link' }]);
+    }
+
+    $('dup').onclick = () =>
+      run(async () => {
+        const f = $('df').files[0];
+        if (!f || !$('dt').value.trim()) throw new Error('Choose a PDF and enter a title');
+        say('Uploading PDF…');
+        const u = await upload(f, 'pdf');
+        await call('insert', { c: 'documents', doc: { title: $('dt').value.trim(), category: $('dc').value, link: cleanUrl($('dl').value), ...u } });
+        ['df', 'dt', 'dl'].forEach(i => ($(i).value = ''));
+        await refresh();
+      }, 'PDF uploaded');
+
+    /* ---------- Photos, Certificates & Ambassador ---------- */
+    function drawPhotosDropdowns() {
+      const prev = $('pv').value || 'certificate';
+      const labels = { certificate: 'Certificates', ambassador: 'Ambassador Programs', gallery: 'Photo Gallery', profile: 'Hero Portraits', about: 'About Portraits' };
+      $('pv').innerHTML =
+        Object.entries(labels).map(([k, v]) => `<option value="${k}">${v} (${state.media.filter(m => m.kind === k).length})</option>`).join('') +
+        state.sections.map(x => `<option value="section:${x.id}">Section: ${esc(x.title || x.page)}</option>`).join('') +
+        state.travels.map(t => `<option value="travel:${t.id}">Trip: ${esc(t.place)}</option>`).join('');
+      if ([...$('pv').options].some(o => o.value === prev)) $('pv').value = prev;
+      $('photo-section').innerHTML = state.sections.map(x => `<option value="${x.id}">${esc(x.title || x.page)}</option>`).join('');
+    }
+
+    function drawPhotos() {
+      const [k, ref] = ($('pv').value || 'certificate').split(':');
+      const rows = state.media.filter(m => m.kind === k && (!ref || m.ref_id === ref));
+      const nb = fresh('plist');
+      nb.innerHTML = rows
+        .map(r => `<div class="row" data-id="${r.id}">${handle}${arrows}<img src="${esc(thumb(r.url, 160))}" alt=""/><span class="grow"><strong>${esc(r.title || 'Untitled photo')}</strong><small>${esc(r.url)}</small></span>${r.link ? '<span class="tag-pill">Link</span>' : ''}<button type="button" class="btn sm" data-edit="${r.id}">Edit</button>${delBtn(r.id)}</div>`)
+        .join('') || '<p class="hint">No photos in this category yet.</p>';
+      sortable(nb, saveOrder('media'));
+      bindDelete(nb, 'media');
+      bindInlineEdit(nb, 'media', () => state.media, [{ k: 'title', ph: 'Caption / Title' }, { k: 'link', ph: 'Website link (optional)' }]);
+    }
+
+    $('pv').onchange = drawPhotos;
+    $('pk').onchange = () => { $('section-photo-target').hidden = $('pk').value !== 'section'; };
+
+    $('pup').onclick = () =>
+      run(async () => {
+        const files = [...$('pf').files];
+        const directUrl = $('purl').value.trim();
+        const kind = $('pk').value;
+        const extra = { title: $('pt').value.trim(), link: cleanUrl($('pl').value) };
+        if (kind === 'section') {
+          if (!$('photo-section').value) throw new Error('Create an extra section first');
+          extra.ref_id = $('photo-section').value;
+        }
+        if (files.length) {
+          let n = 0;
+          for (const f of files) {
+            $('pst').textContent = `Uploading ${++n} of ${files.length}…`;
+            const small = await compress(f, kind === 'certificate' ? 2200 : 1800);
+            const u = await upload(small, kind);
+            await call('insert', { c: 'media', doc: { kind, ...extra, ...u } });
+          }
+          $('pst').textContent = `Uploaded ${files.length} image(s).`;
+        } else if (directUrl) {
+          await call('insert', { c: 'media', doc: { kind, ...extra, url: directUrl } });
+        } else {
+          throw new Error('Select image file(s) or enter an image URL');
+        }
+        ['pf', 'pt', 'pl', 'purl'].forEach(i => ($(i).value = ''));
+        $('pv').value = kind === 'section' ? `section:${extra.ref_id}` : kind;
+        await refresh();
+      }, 'Media saved');
+
+    /* ---------- Travels ---------- */
+    function drawTrips() {
+      $('tsel').innerHTML = state.travels.map(t => `<option value="${t.id}">${esc(t.place)}</option>`).join('');
+      const nb = fresh('tlist');
+      nb.innerHTML = state.travels
+        .map(r => `<div class="row"><span class="grow"><strong>${esc(r.place)}${r.country ? ', ' + esc(r.country) : ''}</strong><small>${esc(r.visited_on || '')}</small></span><button type="button" class="btn sm" data-tedit="${r.id}">Edit</button>${delBtn(r.id)}</div>`)
+        .join('') || '<p class="hint">No trips added yet.</p>';
+      bindDelete(nb, 'travels');
+      nb.addEventListener('click', e => {
+        const b = e.target.closest('[data-tedit]');
+        if (!b) return;
+        const t = state.travels.find(x => x.id === b.dataset.tedit);
+        if (!t) return;
+        editId.trip = t.id;
+        $('tp').value = t.place || '';
+        $('tc').value = t.country || '';
+        $('td').value = t.visited_on || '';
+        $('ts').value = t.story || '';
+        $('tl').value = t.link || '';
+        $('tadd').textContent = 'Update Trip';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    const clearTrip = () => { editId.trip = null; ['tp', 'tc', 'td', 'ts', 'tl'].forEach(i => ($(i).value = '')); $('tadd').textContent = 'Save Trip'; };
+    $('tclear').onclick = clearTrip;
+    $('tadd').onclick = () =>
+      run(async () => {
+        if (!$('tp').value.trim()) throw new Error('Place is required');
+        const doc = { place: $('tp').value.trim(), country: $('tc').value.trim(), visited_on: $('td').value || null, story: $('ts').value.trim(), link: cleanUrl($('tl').value) };
+        editId.trip ? await call('update', { c: 'travels', id: editId.trip, set: doc }) : await call('insert', { c: 'travels', doc });
+        clearTrip();
+        await refresh();
+      }, 'Trip saved');
+
+    $('tup').onclick = () =>
+      run(async () => {
+        const files = [...$('tf').files];
+        if (!files.length || !$('tsel').value) throw new Error('Select a trip and choose photos');
+        for (const f of files) {
+          const small = await compress(f, 1800);
+          const u = await upload(small, 'travel');
+          await call('insert', { c: 'media', doc: { kind: 'travel', ref_id: $('tsel').value, ...u } });
+        }
+        $('tf').value = '';
+        await refresh();
+      }, 'Trip photos uploaded');
+
+    /* ---------- Pages, Extra Sections & Content Overrides ---------- */
+    function drawSections() {
+      const box = fresh('slist');
+      const filter = $('sfilter').value;
+      const rows = state.sections.filter(s => !filter || s.page === filter);
+      box.innerHTML = rows
+        .map(s => `<div class="row" data-id="${s.id}">${handle}${arrows}<span class="grow"><strong>${esc(s.title || 'Untitled section')}</strong><small>Page: ${esc(s.page)}</small></span><button type="button" class="btn sm" data-sedit="${s.id}">Edit</button>${delBtn(s.id)}</div>`)
+        .join('') || '<p class="hint">No extra sections added.</p>';
+      sortable(box, saveOrder('sections'));
+      bindDelete(box, 'sections');
+      box.addEventListener('click', e => {
+        const b = e.target.closest('[data-sedit]');
+        if (!b) return;
+        const s = state.sections.find(x => x.id === b.dataset.sedit);
+        if (!s) return;
+        editId.section = s.id;
+        $('sp').value = s.page || 'index';
+        $('st').value = s.title || '';
+        $('sb').value = s.body || '';
+        $('ssave').textContent = 'Update Section';
+      });
+    }
+    $('sfilter').onchange = drawSections;
+    $('scancel').onclick = () => { editId.section = null; ['st', 'sb', 'si'].forEach(i => ($(i).value = '')); $('ssave').textContent = 'Save Section'; };
+    $('ssave').onclick = () =>
+      run(async () => {
+        const page = $('sp').value;
+        const title = $('st').value.trim();
+        const body = $('sb').value.trim();
+        if (!title && !body && !$('si').files.length) throw new Error('Enter heading, text, or image');
+        const existing = state.sections.find(s => s.id === editId.section);
+        let image = existing?.image || '';
+        let asset = existing?.public_id ? { public_id: existing.public_id, rtype: existing.rtype || 'image' } : {};
+        if ($('si').files[0]) {
+          const small = await compress($('si').files[0], 1800);
+          const up = await upload(small, 'sections');
+          image = up.url;
+          asset = { public_id: up.public_id, rtype: 'image' };
+        }
+        const doc = { page, title, body, image, ...asset };
+        editId.section ? await call('update', { c: 'sections', id: editId.section, set: doc }) : await call('insert', { c: 'sections', doc });
+        editId.section = null;
+        ['st', 'sb', 'si'].forEach(i => ($(i).value = ''));
+        $('ssave').textContent = 'Save Section';
+        await refresh();
+      }, 'Section saved');
+
+    const contentPages = ['index', 'about', 'education', 'skills', 'training', 'research', 'experience', 'achievements', 'certificates', 'gallery', 'contact'];
+    const pageLabel = p => (p === 'index' ? 'Home' : p.charAt(0).toUpperCase() + p.slice(1));
+
+    function drawContent() {
+      $('content-page-grid').innerHTML = contentPages
+        .map(page => {
+          const item = state.content.find(x => x.page === page && (x.headline || x.subtitle || x.body));
+          return `<button type="button" class="content-page-tile" data-content-edit="${page}"><span class="content-page-name">${esc(pageLabel(page))}</span><span class="content-page-state">${item ? 'Custom override active' : 'Using structured CMS layout'}</span><span class="content-page-action">Configure →</span></button>`;
+        })
+        .join('');
+    }
+
+    async function openContentEditor(page) {
+      $('cp').value = page;
+      $('content-editor').hidden = false;
+      $('content-page-grid').hidden = true;
+      $('content-editor-title').textContent = `Override ${pageLabel(page)} Page`;
+      const rows = await get('content', { page });
+      const item = rows[0] || null;
+      $('ch').value = item?.headline || '';
+      $('cs').value = item?.subtitle || '';
+      $('cb').value = item?.body || '';
+      $('ci').value = item?.image || '';
+      $('cf').value = '';
+      $('content-editor-help').textContent = item ? 'Override loaded.' : 'Leave Body blank if you only want to customize the page headline & subtitle.';
+    }
+
+    $('content-page-grid').addEventListener('click', e => {
+      const t = e.target.closest('[data-content-edit]');
+      if (t) openContentEditor(t.dataset.contentEdit);
+    });
+    $('content-close').onclick = () => { $('content-editor').hidden = true; $('content-page-grid').hidden = false; };
+    $('cp').onchange = () => openContentEditor($('cp').value);
+    $('csave').onclick = () =>
+      run(async () => {
+        const page = $('cp').value;
+        const rows = await get('content', { page });
+        const old = rows[0] || null;
+        let image = cleanUrl($('ci').value) || old?.image || '';
+        if ($('cf').files[0]) {
+          const small = await compress($('cf').files[0], 1800);
+          image = (await upload(small, 'page-content')).url;
+        }
+        const doc = { page, headline: $('ch').value.trim(), subtitle: $('cs').value.trim(), body: $('cb').value.trim(), image, updated_at: new Date().toISOString() };
+        old?.id ? await call('update', { c: 'content', id: old.id, set: doc }) : await call('insert', { c: 'content', doc });
+        await refresh();
+      }, 'Page override saved');
+    $('creset').onclick = () =>
+      run(async () => {
+        const page = $('cp').value;
+        for (const row of state.content.filter(x => x.page === page)) {
+          await call('delete', { c: 'content', id: row.id });
+        }
+        $('content-editor').hidden = true;
+        $('content-page-grid').hidden = false;
+        await refresh();
+      }, 'Override removed');
+
+    function drawPages() {
+      $('npage').innerHTML = state.pages.map(p => `<option value="${esc(p.slug)}">${esc(p.title)}</option>`).join('');
+      const nb = fresh('glist');
+      nb.innerHTML = state.pages
+        .map(r => `<div class="row"><span class="grow"><strong><a href="/page.html?slug=${esc(r.slug)}" target="_blank">${esc(r.title)} ↗</a></strong><small>/page.html?slug=${esc(r.slug)}</small></span><button type="button" class="btn sm" data-pedit="${esc(r.slug)}">Edit</button>${delBtn(r.id)}</div>`)
+        .join('') || '<p class="hint">No custom standalone pages yet.</p>';
+      bindDelete(nb, 'pages');
+      nb.addEventListener('click', e => {
+        const b = e.target.closest('[data-pedit]');
+        if (!b) return;
+        const p = state.pages.find(x => x.slug === b.dataset.pedit);
+        if (!p) return;
+        $('gs').value = p.slug;
+        $('gt').value = p.title;
+        $('gb').value = p.body || '';
+        $('gl').value = p.link || '';
+      });
+    }
+    $('gsave').onclick = () =>
+      run(async () => {
+        const slug = $('gs').value.trim().toLowerCase().replace(/[^a-z0-9-]+/g, '-');
+        if (!slug || !$('gt').value.trim()) throw new Error('Slug and title required');
+        const old = state.pages.find(p => p.slug === slug);
+        const doc = { slug, title: $('gt').value.trim(), body: $('gb').value, link: cleanUrl($('gl').value) };
+        old ? await call('update', { c: 'pages', id: old.id, set: doc }) : await call('insert', { c: 'pages', doc });
+        ['gs', 'gt', 'gb', 'gl'].forEach(i => ($(i).value = ''));
+        await refresh();
+      }, 'Standalone page saved');
+
+    /* ---------- Navigation Menu ---------- */
+    const navRow = (l = '', h = '') => `<div class="row" data-id="n">${handle}${arrows}<input class="nl" style="flex:1;min-width:130px" placeholder="Label" value="${esc(l)}"/><input class="nh" style="flex:1.4;min-width:160px" placeholder="about.html" value="${esc(h)}"/><button type="button" class="btn sm bad" data-rm>✕</button></div>`;
+    function drawNav(customItems) {
+      const items = customItems || (state.settings.nav?.length ? state.settings.nav : DEFAULT_NAV);
+      const box = fresh('nlist');
+      box.innerHTML = items.map(i => navRow(i.label, i.href)).join('');
+      const rebind = () =>
+        box.querySelectorAll('.row').forEach(r => {
+          r.onmousedown = e => (r.draggable = !!e.target.closest('.grip'));
+          r.ondragstart = e => { box._d = r; r.classList.add('drag'); e.dataTransfer.setData('text/plain', ''); };
+          r.ondragend = () => { r.classList.remove('drag'); r.draggable = false; box._d = null; };
+          r.ondragover = e => {
+            e.preventDefault();
+            const d = box._d;
+            if (!d || d === r) return;
+            const b = r.getBoundingClientRect();
+            box.insertBefore(d, e.clientY > b.top + b.height / 2 ? r.nextSibling : r);
+          };
+        });
+      rebind();
+      box.addEventListener('click', e => {
+        const r = e.target.closest('.row');
+        if (!r) return;
+        if (e.target.closest('[data-rm]')) return r.remove();
+        const b = e.target.closest('[data-mv]');
+        if (!b) return;
+        const up = +b.dataset.mv < 0;
+        const sib = up ? r.previousElementSibling : r.nextElementSibling;
+        if (!sib) return;
+        up ? box.insertBefore(r, sib) : box.insertBefore(sib, r);
+      });
+      $('nadd').onclick = () => { box.insertAdjacentHTML('beforeend', navRow('', '')); rebind(); };
+      $('npadd').onclick = () => {
+        const p = state.pages.find(x => x.slug === $('npage').value);
+        if (p) { box.insertAdjacentHTML('beforeend', navRow(p.title, 'page.html?slug=' + p.slug)); rebind(); }
+      };
+    }
+    $('nreset').onclick = () => { drawNav(DEFAULT_NAV); say('Default menu loaded — click Save Navigation Menu to publish'); };
+    $('nsave').onclick = () =>
+      run(async () => {
+        const value = [...$('nlist').querySelectorAll('.row')]
+          .map(r => ({ label: r.querySelector('.nl').value.trim(), href: r.querySelector('.nh').value.trim() }))
+          .filter(i => i.label && i.href);
+        await call('setting', { key: 'nav', value });
+        await refresh();
+      }, 'Navigation menu saved');
+
+    /* ---------- Boot ---------- */
+    async function start() {
+      if (!token || resetHash) return;
+      $('auth-screen').hidden = true;
+      $('app').hidden = false;
+      await refresh();
+    }
+    start();
+  </script>
+</body>
+</html>

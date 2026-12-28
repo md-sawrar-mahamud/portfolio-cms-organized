@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Technical Skills — Md. Sarwar Mahamud</title>
+  <meta name="description" content="Civil Engineering software (AutoCAD, Civil 3D, ETABS, SAFE, Revit, SketchUp, GIS), database programming, and DigComp 2.1 skills of Md. Sarwar Mahamud."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700;800&amp;family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="style.css" rel="stylesheet"/>
+</head>
+<body>
+  <canvas id="bg-canvas"></canvas>
+  <div id="loader"><div class="loader-mark"></div></div>
+
+  <nav class="navbar">
+    <div class="nav-inner">
+      <div class="logo"><a href="index.html">Sarwar<span>.</span><small class="logo-tag">CE · DU</small></a></div>
+      <ul class="nav-links" data-nav="li" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="education.html">Education</a></li>
+        <li><a href="skills.html">Skills</a></li>
+        <li><a href="training.html">Training</a></li>
+        <li><a href="research.html">Research</a></li>
+        <li><a href="experience.html">Experience</a></li>
+        <li><a href="achievements.html">Achievements</a></li>
+        <li><a href="certificates.html">Certificates</a></li>
+        <li><a href="gallery.html">Gallery</a></li>
+        <li><a href="travels.html">Travels</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <div class="nav-right">
+        <a class="nav-cv-btn" data-pdf-cat="cv" href="Md_Sarwar_Mahamud_CV.pdf"><i class="fa-regular fa-file-pdf"></i><span>CV</span></a>
+        <button aria-label="Toggle dark and light theme" class="theme-switch" id="theme-toggle"><span class="knob"><i class="fa-solid fa-moon"></i></span></button>
+        <button aria-label="Open navigation menu" aria-expanded="false" class="nav-toggle" id="nav-toggle">Menu</button>
+      </div>
+    </div>
+  </nav>
+
+  <section id="skills" class="page-top">
+    <div class="container">
+      <div class="section-head reveal">
+        <div class="breadcrumb"><a href="index.html">Home</a> <span>/</span> <span>Skills</span></div><br/>
+        <div class="eyebrow">Capabilities</div>
+        <h2>Technical &amp; Professional Skills</h2>
+        <p>Engineering design software, geospatial &amp; database systems, scientific writing, and leadership competencies.</p>
+      </div>
+
+      <div class="filter-bar reveal" data-filter-target="#skills-catalog" role="toolbar" aria-label="Filter skills by category">
+        <button class="filter-btn active" type="button" data-filter="all" aria-pressed="true">All Skills</button>
+        <button class="filter-btn" type="button" data-filter="engineering" aria-pressed="false">CAD, Structural &amp; BIM</button>
+        <button class="filter-btn" type="button" data-filter="data" aria-pressed="false">GIS, Data &amp; IT</button>
+        <button class="filter-btn" type="button" data-filter="research" aria-pressed="false">Research &amp; Leadership</button>
+      </div>
+
+      <div class="skills-grid" id="skills-catalog">
+        <div class="skill-card glass reveal" data-cat="engineering" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-drafting-compass"></i><span class="skill-cat">CAD · Civil</span></div>
+          <h3>AutoCAD &amp; Civil 3D</h3>
+          <p>2D/3D engineering drafting, terrain modelling, alignments, and civil site design.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="engineering" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-building"></i><span class="skill-cat">Structural</span></div>
+          <h3>ETABS &amp; SAFE</h3>
+          <p>Structural frame modelling, seismic/wind load analysis, slab and foundation design.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="engineering" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-cubes"></i><span class="skill-cat">BIM</span></div>
+          <h3>Revit Structure</h3>
+          <p>Parametric Building Information Modelling, rebar detailing, and structural documentation.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="engineering" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-pen-ruler"></i><span class="skill-cat">3D Visualization</span></div>
+          <h3>SketchUp</h3>
+          <p>Conceptual 3D architectural modelling and structural visualization.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="data engineering" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-map-location-dot"></i><span class="skill-cat">Geospatial</span></div>
+          <h3>Open Source GIS</h3>
+          <p>Spatial data management, coordinate systems, digital cartography, and mapping.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="data" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-database"></i><span class="skill-cat">360hr BTEB</span></div>
+          <h3>Database Programming</h3>
+          <p>SQL querying, relational database design, data modelling, and database security.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="data" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-file-excel"></i><span class="skill-cat">360hr BTEB</span></div>
+          <h3>MS Office Suite</h3>
+          <p>Advanced Excel spreadsheet analysis, Word technical documentation, PowerPoint &amp; Access.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="data" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-shield-heart"></i><span class="skill-cat">Security</span></div>
+          <h3>Cyber Hygiene &amp; Digital Safety</h3>
+          <p>Data protection, threat mitigation, digital literacy, and WordPress publishing.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="research" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-magnifying-glass-chart"></i><span class="skill-cat">Academic</span></div>
+          <h3>Scientific &amp; Review Writing</h3>
+          <p>Literature synthesis, technical manuscripts, and sustainable construction materials research.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="research" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-pen-nib"></i><span class="skill-cat">Editorial</span></div>
+          <h3>Content &amp; News Writing</h3>
+          <p>Digital storytelling, academic question moderation, copywriting, and field reporting.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="research" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-people-group"></i><span class="skill-cat">Management</span></div>
+          <h3>Leadership &amp; Coordination</h3>
+          <p>Batch representation, volunteer mobilization, event delivery, and conflict resolution.</p>
+        </div>
+        <div class="skill-card glass reveal" data-cat="research" data-tilt>
+          <div class="skill-top"><i class="fa-solid fa-language"></i><span class="skill-cat">Multilingual</span></div>
+          <h3>Communication (EN / BN / HI)</h3>
+          <p>Native Bengali, CEFR B2/B1 English proficiency, and C1 Hindi listening comprehension.</p>
+        </div>
+      </div>
+
+      <div class="bento-grid" style="margin-top:32px">
+        <div class="bento-card bento-12 glass reveal">
+          <div class="section-head-row" style="margin-bottom:8px">
+            <div class="section-head-left">
+              <span class="badge badge-gold" style="margin-bottom:10px">DigComp 2.1 Self-Assessment</span>
+              <h3>European Digital Competence Framework — Perfect 6 / 6 Advanced</h3>
+              <p>Verified Advanced proficiency across Information &amp; Data Literacy, Communication &amp; Collaboration, Digital Content Creation, Safety, and Problem Solving.</p>
+            </div>
+            <a class="btn btn-outline btn-sm" href="training.html">View BTEB &amp; Technical Trainings →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="managed-sections" class="managed-sections" aria-live="polite"></div>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="logo"><a href="index.html">Sarwar<span>.</span></a></div>
+          <p>Civil Engineering student at Mymensingh Engineering College (University of Dhaka), dedicated to structural innovation, research, and community leadership.</p>
+          <div class="social-row">
+            <a aria-label="Email" href="mailto:mdsmsakib2003@gmail.com"><i class="fa-solid fa-envelope"></i></a>
+            <a aria-label="WhatsApp" href="https://wa.me/8801521736354" rel="noopener" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+            <a aria-label="LinkedIn" href="https://www.linkedin.com/in/md-sarwar-mahamud/" rel="noopener" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a aria-label="Facebook" href="https://www.facebook.com/md.sarwar.mahamud03" rel="noopener" target="_blank"><i class="fa-brands fa-facebook-f"></i></a>
+            <a aria-label="X" href="https://x.com/sarwar_mahamud0" rel="noopener" target="_blank"><i class="fa-brands fa-x-twitter"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Portfolio</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Me</a></li>
+            <li><a href="education.html">Education</a></li>
+            <li><a href="skills.html">Technical Skills</a></li>
+            <li><a href="research.html">Research</a></li>
+            <li><a href="experience.html">Experience</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Credentials</h4>
+          <ul class="footer-links">
+            <li><a href="achievements.html">Achievements</a></li>
+            <li><a href="training.html">Trainings</a></li>
+            <li><a href="certificates.html">Certificates</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="travels.html">Travels</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Direct Contact</h4>
+          <ul class="footer-links">
+            <li><a href="mailto:mdsmsakib2003@gmail.com"><i class="fa-regular fa-envelope"></i> mdsmsakib2003@gmail.com</a></li>
+            <li><a href="tel:+8801521736354"><i class="fa-solid fa-phone"></i> +880 1521-736354</a></li>
+            <li><a data-pdf-cat="cv" href="Md_Sarwar_Mahamud_CV.pdf"><i class="fa-regular fa-file-pdf"></i> View Curriculum Vitae</a></li>
+            <li><a href="contact.html"><i class="fa-regular fa-paper-plane"></i> Contact Page</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-inner">
+        <div>
+          <h3>Md. Sarwar Mahamud</h3>
+          <div class="sub">Civil Engineering Student · Research Enthusiast · Volunteer Leader · Content Writer</div>
+        </div>
+        <div class="rev">© 2026 Md. Sarwar Mahamud · All rights reserved</div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox">
+    <button aria-label="Close" class="lightbox-close" id="lightbox-close">×</button>
+    <button aria-label="Previous" class="lightbox-nav lightbox-prev" id="lightbox-prev">❮</button>
+    <img alt="Enlarged view" id="lightbox-img"/>
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+    <button aria-label="Next" class="lightbox-nav lightbox-next" id="lightbox-next">❯</button>
+  </div>
+
+  <script src="script.js"></script>
+  <script src="site.js" type="module"></script>
+</body>
+</html>
