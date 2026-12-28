@@ -4,12 +4,12 @@
 
 [[redirects]]
   from = "/api"
-  to = "https://sarwar-portfolio.onrender.com/api"
+  to = "https://portfolio-cms-organized.onrender.com/api"
   status = 200
   force = true
 
 [[redirects]]
   from = "/api/*"
-  to = "https://sarwar-portfolio.onrender.com/api/:splat"
+  to = "https://portfolio-cms-organized.onrender.com/api/:splat"
   status = 200
   force = true
